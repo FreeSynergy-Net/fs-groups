@@ -1,3 +1,4 @@
+//! Pattern: Adapter – `Mirroring` bildet die Gruppen von fs-groups auf das verbrauchte `GroupDirectory` (Kanidm) ab.
 //! Spiegel in Verzeichnisse (Kanidm): fs-groups legt fest, das Verzeichnis gleicht an (ADR 0047, 0055, 0082
 //! Entscheidung 6). `GroupDirectory` ist VERBRAUCHT (Anbieter: fs-identity, Kanidm-REST); `Mirroring` bietet
 //! fs-groups an (Aufrufer: `fs-server`, CLI, Fenster nur lesend). Rollen, Rechte und Einladungen werden nicht

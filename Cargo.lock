@@ -172,7 +172,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "parking_lot",
  "percent-encoding",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
  "x11rb",
 ]
 
@@ -348,8 +348,7 @@ dependencies = [
 [[package]]
 name = "blinc_animation"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "914cb7041df72dede97cc2ce68aa91120f6fc6c7cd94c2c62445a0f3fa7c9b94"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "blinc_core",
  "slotmap",
@@ -363,8 +362,7 @@ dependencies = [
 [[package]]
 name = "blinc_app"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8a93e66de48698f9617edb86cae2e6181b3ed5d62122e765f405690ba70c9f36"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "anyhow",
  "blinc_animation",
@@ -396,8 +394,7 @@ dependencies = [
 [[package]]
 name = "blinc_cn"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d156b9835f15c8268bb65a365cadef648191daff9aa5aa894bb685e0b837165a"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "blinc_animation",
  "blinc_core",
@@ -416,8 +413,7 @@ dependencies = [
 [[package]]
 name = "blinc_core"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1eff47e8ffb9bc534a06ea9912d3162b34d74292baa73e62617a451b219fcb93"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "rustc-hash 2.1.3",
  "serde",
@@ -425,13 +421,13 @@ dependencies = [
  "smallvec",
  "thiserror 2.0.21",
  "tracing",
+ "web-time",
 ]
 
 [[package]]
 name = "blinc_css"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5cd8b0d95ef77c6886b75c9463a4de3c800c01177a9d2d1756dda8287e6e8fc5"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "blinc_animation",
  "blinc_core",
@@ -444,8 +440,7 @@ dependencies = [
 [[package]]
 name = "blinc_flow"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "88a532a6c0cec0acb8076fa6462078876cfab2f0706acb39877542f0f5387bb0"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "blinc_core",
  "nom",
@@ -454,8 +449,7 @@ dependencies = [
 [[package]]
 name = "blinc_gpu"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f97564a099f9a5f74c103e08fcb63d61d58362b1b09ecfd4fb8b81fd24272354"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "blinc_core",
  "blinc_flow",
@@ -468,6 +462,7 @@ dependencies = [
  "naga",
  "pollster",
  "raw-window-handle",
+ "russl",
  "slotmap",
  "smallvec",
  "tbc",
@@ -483,8 +478,7 @@ dependencies = [
 [[package]]
 name = "blinc_icons"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b0be67ac9d6d0d2be752cbcef2593d7ead5f52ed52604ca112171212546690d"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "roxmltree",
  "walkdir",
@@ -493,8 +487,7 @@ dependencies = [
 [[package]]
 name = "blinc_image"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "40901e1923b75ebee7fb5d1656a20562142ea75496bb21173367724f20ac209e"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "base64",
  "blinc_platform",
@@ -507,8 +500,7 @@ dependencies = [
 [[package]]
 name = "blinc_layout"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ab5b1b6d2419f33e4bbefee10d5e02819923a4df5977760c5ca45b855039e4d2"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "arboard",
  "blinc_animation",
@@ -535,11 +527,11 @@ dependencies = [
 [[package]]
 name = "blinc_macros"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea69be63e5fa18727d1ef6f043f2469a5b638025f65f78d609d1bab404569914"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "blinc_core",
  "blinc_flow",
+ "proc-macro-crate",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -548,8 +540,7 @@ dependencies = [
 [[package]]
 name = "blinc_noto_emoji"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f92783fbe9c344c45f4238a16eae32fdac3e2afa5c92888bc67cdcdebb478f07"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "blinc_text",
  "tracing",
@@ -558,8 +549,7 @@ dependencies = [
 [[package]]
 name = "blinc_paint"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bed7d63fab5375681e551e9ec4e341658c07ab88b6348b18faeb087c791da124"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "blinc_core",
  "bytemuck",
@@ -570,8 +560,7 @@ dependencies = [
 [[package]]
 name = "blinc_platform"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f26ccfce95a26e7fecf7ed94507df4de2784464041b77d56ab8ac030c4c401f"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -579,12 +568,9 @@ dependencies = [
 [[package]]
 name = "blinc_platform_desktop"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d6e34f5932356276c96399ad9ad2556b33b08d5d287e95a2e0ae7c9f829b8024"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "blinc_platform",
- "objc2 0.6.5",
- "objc2-foundation 0.3.2",
  "raw-window-handle",
  "tracing",
  "windows",
@@ -594,8 +580,7 @@ dependencies = [
 [[package]]
 name = "blinc_router"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33c6520cd026a3552cbc6895400ec7090d9916873ed0b3bdda175bfc6007ecc7"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "blinc_animation",
  "blinc_core",
@@ -608,8 +593,7 @@ dependencies = [
 [[package]]
 name = "blinc_svg"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1115db1557c60c9e00866b023a9276b85c248ebdc644054b566e546f92aaf04"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "blinc_core",
  "resvg",
@@ -621,17 +605,18 @@ dependencies = [
 [[package]]
 name = "blinc_text"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8d0b13e2862220a2ea998f90ac85a2b47f9b880e1fdef66da4119f57afb61c19"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "blinc_core",
  "fontdb",
  "html-escape",
  "lru",
+ "memmap2",
  "rustc-hash 2.1.3",
  "rustybuzz 0.20.1",
  "swash",
  "thiserror 2.0.21",
+ "tiny-skia",
  "tracing",
  "ttf-parser 0.25.1",
  "unicode-bidi",
@@ -641,8 +626,7 @@ dependencies = [
 [[package]]
 name = "blinc_theme"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "705c6c74cd83b79b8cb66c6dff16130bd6f58fa82b18754ded16900e3bbd11cc"
+source = "git+https://github.com/FreeSynergy/Blinc?tag=fs-blinc-3.2#cd3e196eca4dd68360bd5f86fa35355a7f5eec4a"
 dependencies = [
  "blinc_animation",
  "blinc_core",
@@ -675,15 +659,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2c132eebf10f5cad5289222520a4a058514204aed6d791f1cf4fe8088b82d15f"
 dependencies = [
  "objc2 0.5.3",
-]
-
-[[package]]
-name = "block2"
-version = "0.6.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cdeb9d870516001442e364c5220d3574d2da8dc765554b4a617230d33fa58ef5"
-dependencies = [
- "objc2 0.6.5",
 ]
 
 [[package]]
@@ -1402,34 +1377,150 @@ checksum = "aa9a19cbb55df58761df49b23516a86d432839add4af60fc256da840f66ed35b"
 
 [[package]]
 name = "fs-components-app"
-version = "0.0.1"
-source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.0.1#320de5f62953b1b3c259aa4746e606f3ece9a8dc"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
 dependencies = [
  "blinc_app",
  "blinc_cn",
  "blinc_core",
  "blinc_layout",
  "blinc_theme",
+ "fs-components-commands",
+ "fs-components-mf2",
  "fs-components-render",
  "fs-components-widgets",
+ "fs-components-words",
+ "tracing",
 ]
 
 [[package]]
-name = "fs-components-primitives"
-version = "0.0.1"
-source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.0.1#320de5f62953b1b3c259aa4746e606f3ece9a8dc"
+name = "fs-components-commands"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
+
+[[package]]
+name = "fs-components-core"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
 dependencies = [
  "blinc_cn",
  "blinc_core",
  "blinc_layout",
  "blinc_theme",
- "fs-interfaces 0.52.0",
+ "fs-components-mf2",
+ "fs-components-styles",
+ "fs-components-words",
+ "image",
+]
+
+[[package]]
+name = "fs-components-editor"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
+
+[[package]]
+name = "fs-components-fields"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
+dependencies = [
+ "blinc_core",
+ "blinc_layout",
+ "chrono",
+ "chrono-tz",
+ "fs-components-primitives",
+ "fs-components-styles",
+ "fs-components-widgets",
+ "fs-types 0.0.5",
+]
+
+[[package]]
+name = "fs-components-kanban"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
+dependencies = [
+ "blinc_cn",
+ "blinc_core",
+ "blinc_layout",
+ "fs-components-core",
+ "fs-components-fields",
+ "fs-components-primitives",
+ "fs-components-styles",
+ "fs-components-widgets",
+]
+
+[[package]]
+name = "fs-components-lists"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
+dependencies = [
+ "blinc_cn",
+ "blinc_core",
+ "blinc_layout",
+ "blinc_theme",
+ "fs-components-core",
+ "fs-components-mf2",
+ "fs-components-primitives",
+ "fs-components-styles",
+ "fs-components-words",
+]
+
+[[package]]
+name = "fs-components-measures"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
+dependencies = [
+ "blinc_cn",
+ "blinc_core",
+ "blinc_layout",
+ "blinc_theme",
+ "fs-components-core",
+ "fs-components-mf2",
+ "fs-components-styles",
+ "fs-components-words",
+]
+
+[[package]]
+name = "fs-components-mf2"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
+dependencies = [
+ "fs-components-words",
+ "mf2",
+]
+
+[[package]]
+name = "fs-components-overlays"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
+dependencies = [
+ "blinc_cn",
+ "blinc_core",
+ "blinc_layout",
+ "blinc_theme",
+ "fs-components-core",
+ "fs-components-mf2",
+ "fs-components-primitives",
+ "fs-components-styles",
+ "fs-components-words",
+]
+
+[[package]]
+name = "fs-components-primitives"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
+dependencies = [
+ "blinc_cn",
+ "blinc_core",
+ "blinc_layout",
+ "blinc_theme",
+ "fs-types 0.0.5",
+ "libc",
 ]
 
 [[package]]
 name = "fs-components-render"
-version = "0.0.1"
-source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.0.1#320de5f62953b1b3c259aa4746e606f3ece9a8dc"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -1437,14 +1528,23 @@ dependencies = [
  "blinc_layout",
  "blinc_noto_emoji",
  "blinc_theme",
+ "fontdb",
+ "fs-components-styles",
+ "fs-settings",
  "image",
+ "ttf-parser 0.24.1",
  "wgpu",
 ]
 
 [[package]]
+name = "fs-components-styles"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
+
+[[package]]
 name = "fs-components-widgets"
-version = "0.0.1"
-source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.0.1#320de5f62953b1b3c259aa4746e606f3ece9a8dc"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -1452,24 +1552,43 @@ dependencies = [
  "blinc_noto_emoji",
  "blinc_theme",
  "fontdb",
+ "fs-components-commands",
+ "fs-components-core",
+ "fs-components-lists",
+ "fs-components-measures",
+ "fs-components-mf2",
+ "fs-components-overlays",
  "fs-components-primitives",
+ "fs-components-styles",
+ "fs-components-words",
  "image",
  "ttf-parser 0.24.1",
 ]
 
 [[package]]
+name = "fs-components-words"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
+
+[[package]]
 name = "fs-components-workbenches"
-version = "0.0.1"
-source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.0.1#320de5f62953b1b3c259aa4746e606f3ece9a8dc"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
 dependencies = [
  "blinc_app",
  "blinc_cn",
  "blinc_core",
  "blinc_layout",
  "blinc_theme",
+ "fs-components-commands",
+ "fs-components-editor",
+ "fs-components-fields",
+ "fs-components-kanban",
+ "fs-components-mf2",
  "fs-components-primitives",
  "fs-components-render",
  "fs-components-widgets",
+ "fs-components-words",
 ]
 
 [[package]]
@@ -1549,7 +1668,7 @@ name = "fs-groups-testdata"
 version = "0.0.2"
 dependencies = [
  "async-trait",
- "fs-types",
+ "fs-types 0.0.22",
  "tokio",
 ]
 
@@ -1574,15 +1693,6 @@ dependencies = [
 name = "fs-interfaces"
 version = "0.0.22"
 source = "git+https://github.com/FreeSynergy/fs-interfaces?tag=v0.0.22#7743056396ffa80bc77d3af9d1946229dd1f6155"
-dependencies = [
- "capnp",
- "idna",
-]
-
-[[package]]
-name = "fs-interfaces"
-version = "0.52.0"
-source = "git+https://github.com/FreeSynergy/fs-interfaces?rev=9a288a6#9a288a6e7a1e5400cacca1a893fcc5c519bfe3b2"
 dependencies = [
  "capnp",
  "idna",
@@ -1620,6 +1730,30 @@ dependencies = [
  "serde_json",
  "thiserror 2.0.21",
  "tokio",
+]
+
+[[package]]
+name = "fs-settings"
+version = "0.1.0"
+source = "git+https://github.com/FreeSynergy/fs-components?tag=v0.1.0#1c389d28d8798fccfd7f044befc6abec86de8fd6"
+dependencies = [
+ "fs-types 0.0.5",
+]
+
+[[package]]
+name = "fs-types"
+version = "0.0.5"
+source = "git+https://github.com/FreeSynergy-Net/fs-types?tag=v0.0.6#2f45110417cf42311d5dee72287b7644312d4bc4"
+dependencies = [
+ "capnp",
+ "chrono",
+ "geo-uri",
+ "idna",
+ "iri-string",
+ "oxilangtag",
+ "semver",
+ "unicode-normalization",
+ "zeroize",
 ]
 
 [[package]]
@@ -2742,6 +2876,107 @@ dependencies = [
 ]
 
 [[package]]
+name = "mf2"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c6dbb36ba8afa139fad8f8c9cd5ba3c4d6a09a25a32f4060cf202eb6a22891e4"
+dependencies = [
+ "mf2-catalog",
+ "mf2-fn-number",
+ "mf2-host-std",
+ "mf2-locale-data",
+ "mf2-macros",
+ "mf2-model",
+ "mf2-runtime",
+ "mf2-syntax",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "mf2-catalog"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1c5d4d0ef13495b632f6da6d36a81a03a762c01cef4dfef59882797431877450"
+dependencies = [
+ "mf2-model",
+ "thiserror 2.0.21",
+ "unicode-normalization",
+]
+
+[[package]]
+name = "mf2-fn-number"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e41b1dfd7012bbd858f048caf0c92a5bbf7b4cc030fbd89cffc707e5e395f3c0"
+dependencies = [
+ "mf2-catalog",
+ "mf2-runtime",
+]
+
+[[package]]
+name = "mf2-host-std"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "adff3eb937a5bf4f46e3c5dc480c2691353bff5b564ea5f4d03e9643e05ac763"
+dependencies = [
+ "mf2-runtime",
+]
+
+[[package]]
+name = "mf2-locale-data"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8002a888fe308401128402d3de323394128adcdab8ea72395edf13078fb7775b"
+dependencies = [
+ "mf2-catalog",
+ "mf2-model",
+ "thiserror 2.0.21",
+ "unicode-properties",
+]
+
+[[package]]
+name = "mf2-macros"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eb8ca11e89e35364090e2ea9f766176744c8ec995869c5d976ca69b173feecf0"
+dependencies = [
+ "mf2-catalog",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.9",
+ "thiserror 2.0.21",
+ "unicode-normalization",
+]
+
+[[package]]
+name = "mf2-model"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cea1106b9fb39038df5c599f18fe9abec8eed06ee109be38a3e8c03c49ec85ec"
+
+[[package]]
+name = "mf2-runtime"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f3af896a4a7170c2814d49a27db3b333de2ead70dcc032ecf38142e098593eb8"
+dependencies = [
+ "mf2-catalog",
+ "mf2-model",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "mf2-syntax"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cd450ea575a3653ac3db85f3b93d4fc4854fba8a1bf62fac48b2536a5ee8da2c"
+dependencies = [
+ "mf2-model",
+ "thiserror 2.0.21",
+ "unicode-normalization",
+]
+
+[[package]]
 name = "miette"
 version = "7.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2983,7 +3218,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e4e89ad9e3d7d297152b17d39ed92cd50ca8063a89a9fa569046d41568891eff"
 dependencies = [
  "bitflags 2.13.2",
- "block2 0.5.1",
+ "block2",
  "libc",
  "objc2 0.5.3",
  "objc2-core-data",
@@ -3011,7 +3246,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "74dd3b56391c7a0596a295029734d3c1c5e7e510a4cb30245f8221ccea96b009"
 dependencies = [
  "bitflags 2.13.2",
- "block2 0.5.1",
+ "block2",
  "objc2 0.5.3",
  "objc2-core-location",
  "objc2-foundation 0.2.2",
@@ -3023,7 +3258,7 @@ version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a5ff520e9c33812fd374d8deecef01d4a840e7b41862d849513de77e44aa4889"
 dependencies = [
- "block2 0.5.1",
+ "block2",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
 ]
@@ -3035,7 +3270,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "617fbf49e071c178c0b24c080767db52958f716d9eabdf0890523aeae54773ef"
 dependencies = [
  "bitflags 2.13.2",
- "block2 0.5.1",
+ "block2",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
 ]
@@ -3070,7 +3305,7 @@ version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "55260963a527c99f1819c4f8e3b47fe04f9650694ef348ffd2227e8196d34c80"
 dependencies = [
- "block2 0.5.1",
+ "block2",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
  "objc2-metal",
@@ -3082,7 +3317,7 @@ version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "000cfee34e683244f284252ee206a27953279d370e309649dc3ee317b37e5781"
 dependencies = [
- "block2 0.5.1",
+ "block2",
  "objc2 0.5.3",
  "objc2-contacts",
  "objc2-foundation 0.2.2",
@@ -3101,7 +3336,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0ee638a5da3799329310ad4cfa62fbf045d5f56e3ef5ba4149e7452dcf89d5a8"
 dependencies = [
  "bitflags 2.13.2",
- "block2 0.5.1",
+ "block2",
  "dispatch",
  "libc",
  "objc2 0.5.3",
@@ -3114,8 +3349,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3e0adef53c21f888deb4fa59fc59f7eb17404926ee8a6f59f5df0fd7f9f3272"
 dependencies = [
  "bitflags 2.13.2",
- "block2 0.6.2",
- "libc",
  "objc2 0.6.5",
  "objc2-core-foundation",
 ]
@@ -3137,7 +3370,7 @@ version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a1a1ae721c5e35be65f01a03b6d2ac13a54cb4fa70d8a5da293d7b0020261398"
 dependencies = [
- "block2 0.5.1",
+ "block2",
  "objc2 0.5.3",
  "objc2-app-kit 0.2.2",
  "objc2-foundation 0.2.2",
@@ -3150,7 +3383,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dd0cba1276f6023976a406a14ffa85e1fdd19df6b0f737b063b95f6c8c7aadd6"
 dependencies = [
  "bitflags 2.13.2",
- "block2 0.5.1",
+ "block2",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
 ]
@@ -3162,7 +3395,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e42bee7bff906b14b167da2bac5efe6b6a07e6f7c0a21a7308d40c960242dc7a"
 dependencies = [
  "bitflags 2.13.2",
- "block2 0.5.1",
+ "block2",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
  "objc2-metal",
@@ -3185,7 +3418,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b8bb46798b20cd6b91cbd113524c490f1686f4c4e8f49502431415f3512e2b6f"
 dependencies = [
  "bitflags 2.13.2",
- "block2 0.5.1",
+ "block2",
  "objc2 0.5.3",
  "objc2-cloud-kit",
  "objc2-core-data",
@@ -3205,7 +3438,7 @@ version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "44fa5f9748dbfe1ca6c0b79ad20725a11eca7c2218bceb4b005cb1be26273bfe"
 dependencies = [
- "block2 0.5.1",
+ "block2",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
 ]
@@ -3217,7 +3450,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "76cfcbf642358e8689af64cee815d139339f3ed8ad05103ed5eaf73db8d84cb3"
 dependencies = [
  "bitflags 2.13.2",
- "block2 0.5.1",
+ "block2",
  "objc2 0.5.3",
  "objc2-core-location",
  "objc2-foundation 0.2.2",
@@ -3845,6 +4078,51 @@ name = "roxmltree"
 version = "0.20.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6c20b6793b5c2fa6553b250154b78d6d0db37e72700ae35fad9387a46f487c97"
+
+[[package]]
+name = "russl"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "04eca7f07f660dfd06e5efc5db0338fac1d8fd63630bedd38d7dcc3b14b09aae"
+dependencies = [
+ "russl_macros",
+]
+
+[[package]]
+name = "russl_compiler"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "281de85e44bd31007fe791b6426bc3280dbea6b732746187313086e77327b75f"
+dependencies = [
+ "half",
+ "naga",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "russl_expand"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b57073d430e966a5afe3aac8072e6d77c98bc3aabc6b469c1f6d372e9ee95011"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "russl_compiler",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "russl_macros"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "45fb685c970ce95331bb4abd15301b24c01c6fc91394c120d5c576efc640b9f0"
+dependencies = [
+ "quote",
+ "russl_compiler",
+ "russl_expand",
+]
 
 [[package]]
 name = "rustc-hash"
@@ -5513,7 +5791,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -5799,7 +6077,7 @@ dependencies = [
  "android-activity",
  "atomic-waker",
  "bitflags 2.13.2",
- "block2 0.5.1",
+ "block2",
  "bytemuck",
  "calloop",
  "cfg_aliases",
@@ -6030,6 +6308,12 @@ dependencies = [
  "syn 3.0.9",
  "synstructure",
 ]
+
+[[package]]
+name = "zeroize"
+version = "1.9.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa"
 
 [[package]]
 name = "zerotrie"
