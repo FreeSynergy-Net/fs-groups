@@ -13,8 +13,19 @@ use uuid::Uuid;
 const OWNER: &str = "https://example.org/users/owner";
 const OTHER: &str = "https://example.org/users/other";
 
-fn start(socket: &Path, data: &Path, actor: &str) -> Child {
-    Command::new(env!("CARGO_BIN_EXE_fs-groups"))
+/// A server that goes when the test does, also when it fails: one left behind keeps a piped test run
+/// from ever ending. Pattern: RAII.
+struct Server(Child);
+
+impl Drop for Server {
+    fn drop(&mut self) {
+        let _ = self.0.kill();
+        let _ = self.0.wait();
+    }
+}
+
+fn start(socket: &Path, data: &Path, actor: &str) -> Server {
+    let child = Command::new(env!("CARGO_BIN_EXE_fs-groups"))
         .arg("serve")
         .arg("--socket")
         .arg(socket)
@@ -24,22 +35,27 @@ fn start(socket: &Path, data: &Path, actor: &str) -> Child {
         .arg(actor)
         .arg("--instance")
         .arg("example.org")
-        .stderr(Stdio::null())
         .spawn()
-        .unwrap()
+        .unwrap();
+    Server(child)
 }
 
-async fn wait_for(socket: &Path) {
-    for _ in 0..400 {
-        if tokio::net::UnixStream::connect(socket).await.is_ok() {
+/// The server answers a call. The socket alone is not enough: it is bound before the store is opened and before the
+/// program listens for its stop signal. Must run on a `LocalSet`.
+async fn wait_ready(socket: &Path) {
+    for _ in 0..1200 {
+        if let Ok(c) = connect::<groups::Client>(socket).await
+            && c.client.items_request().send().promise.await.is_ok()
+        {
             return;
         }
         tokio::time::sleep(Duration::from_millis(25)).await;
     }
-    panic!("the server did not come up");
+    panic!("the server did not answer");
 }
 
-fn terminate(mut child: Child) {
+fn terminate(mut server: Server) {
+    let child = &mut server.0;
     let status = Command::new("kill")
         .arg("-TERM")
         .arg(child.id().to_string())
@@ -91,12 +107,12 @@ async fn groups_survive_a_restart_and_a_second_start_is_refused() {
             let data = dir.path().join("data");
 
             let first = start(&socket, &data, OWNER);
-            wait_for(&socket).await;
+            wait_ready(&socket).await;
             let mode = std::fs::metadata(&data).unwrap().mode() & 0o777;
             assert_eq!(mode, 0o700, "the data directory is this user's alone");
             let mut second = start(&socket, &data, OWNER);
             assert_eq!(
-                second.wait().unwrap().code(),
+                second.0.wait().unwrap().code(),
                 Some(1),
                 "a second server started"
             );
@@ -127,7 +143,7 @@ async fn groups_survive_a_restart_and_a_second_start_is_refused() {
             assert!(!socket.exists(), "the socket stayed behind");
 
             let other = start(&socket, &data, OTHER);
-            wait_for(&socket).await;
+            wait_ready(&socket).await;
             let connection = connect::<groups::Client>(&socket).await.unwrap();
             let items = items_on(&connection).await;
             let e = approve(&items, request).promise.await.err().unwrap();
@@ -138,7 +154,7 @@ async fn groups_survive_a_restart_and_a_second_start_is_refused() {
             terminate(other);
 
             let again = start(&socket, &data, OWNER);
-            wait_for(&socket).await;
+            wait_ready(&socket).await;
             let connection = connect::<groups::Client>(&socket).await.unwrap();
             let items = items_on(&connection).await;
             approve(&items, request).promise.await.unwrap();

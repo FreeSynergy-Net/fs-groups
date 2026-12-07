@@ -34,8 +34,8 @@ pub fn serve(args: impl IntoIterator<Item = OsString>) -> Result<(), ServeError>
         println!("{HELP}");
         return Ok(());
     };
+    prepare_data_dir(&options.data).map_err(|e| ServeError::Failed(e.to_string()))?;
     run_until_signal(&options.socket, || async {
-        prepare_data_dir(&options.data)?;
         let store = TursoStore::open(options.data.join("objects.db"))
             .await
             .map_err(std::io::Error::other)?;
