@@ -6,7 +6,7 @@ directory (ADR 0024); a directory is only a mirror (ADR 0047). Contract: `groups
 
 ## State
 
-Version 0.4.0. The server also serves `Follows` (`follow.deliver`, `follow.read`, `follow.receive` are listed in `capabilities()`). **`sender` of `receive`/`withdraw` is named by the client; nothing authenticates it** (same limit as the rest of the transport). The server wires `OperatorIsHuman`: the `--actor` is a person, everybody else has no answer; `fs-groups-people` replaces this once a people provider is reachable. **Several rules below are provisional: the owner is still answering what up and down mean and who consents to a nesting link.** A tag is fine as long as these points stay marked provisional.
+Version 0.4.0. The server also serves `Follows` (`follow.deliver`, `follow.read`, `follow.receive` are listed in `capabilities()`). **`sender` of `receive`/`withdraw` is named by the client; nothing authenticates it** (same limit as the rest of the transport). The server wires `OperatorIsHuman`: the `--actor` is a person, everybody else has no answer; this stays until the old server goes away with the program (the bridge crate `fs-groups-people` was never wired and is removed). **Several rules below are provisional: the owner is still answering what up and down mean and who consents to a nesting link.** A tag is fine as long as these points stay marked provisional.
 
 | Area | State |
 |---|---|
@@ -125,7 +125,7 @@ Version 0.4.0. The server also serves `Follows` (`follow.deliver`, `follow.read`
   the owner**; it is not built away and `may_do` does not follow Kanidm's nesting. The effect clause has no counterpart in a
   directory and is not compared.
 * **Agents are never admin (ADR 0056, provisional).** This crate does not depend on fs-people: the host injects `AiMarking`
-  (`with_ai_marking`; the bridge is the crate `fs-groups-people`, `PeopleMarking`, which asks the role book and decides with `fs_people_core::is_ai_role`, so the short id `ai` and the full IRI both count; a person with no role, or an identity that is no `…/people/<id>`, gets no answer). Admin is `Right::Manage` plus the role ids of `with_admin_roles`. `grant` of
+  (`with_ai_marking`; the bridge crate `fs-groups-people`, `PeopleMarking`, was removed unwired: it asked the role book and decided with `fs_people_core::is_ai_role`, so the short id `ai` and the full IRI both count; a person with no role, or an identity that is no `…/people/<id>`, gets no answer). Admin is `Right::Manage` plus the role ids of `with_admin_roles`. `grant` of
   `Manage` to a person and `add` (also through `accept`) of an admin role are refused for an agent (`AgentNotAdmin`) and **when
   there is no answer or no checker** (`AiStatusUnknown`); a failing checker is an error. Through a holder group: a group
   containing an agent **may** hold `Manage`, but `may_do` never counts a `Manage` delegation for a person who is an agent or not

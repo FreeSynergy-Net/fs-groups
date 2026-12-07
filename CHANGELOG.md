@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### English
+- Removed the crates `fs-groups-testdata` and `fs-groups-people`: no crate used them. The contract, the fake provider and the conformance rules live in `fs-interfaces` (`fs-group-directory`). Not there: the three AI rule files (`conformance/rules_ai*.rs`, 556 lines); they stay readable at commit 4b9a949 for the guard module. No program behaviour changes.
+
+### Deutsch
+- Die crates `fs-groups-testdata` und `fs-groups-people` sind entfernt: kein crate nutzte sie. Vertrag, Fake-Anbieter und Konformitätsregeln liegen in `fs-interfaces` (`fs-group-directory`). Dort nicht enthalten: die drei Dateien mit KI-Regeln (`conformance/rules_ai*.rs`, 556 Zeilen); sie bleiben am commit 4b9a949 lesbar, für das guard-module. Das Verhalten des Programms ändert sich nicht.
+
 ## 0.0.2
 
 ### English

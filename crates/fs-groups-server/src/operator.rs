@@ -2,8 +2,8 @@
 //!
 //! Pattern: Strategy (the injected `AiMarking`) — whoever starts the server and names `--actor` takes
 //! the responsibility for that identity being a human; every other identity gets no answer, which
-//! the core treats like an agent where admin rights are at stake. Provisional: when a people provider
-//! is reachable, `fs-groups-people` replaces this.
+//! the core treats like an agent where admin rights are at stake. Provisional: it stays until this old server
+//! goes away with the program (the module `group` and the guard module take over).
 
 use async_trait::async_trait;
 use fs_groups_core::{AiMarking, Result};
