@@ -1,0 +1,51 @@
+# Blueprint of fs-groups (schema 2, data-only package; AI help: Claude Sonnet 5.5). The group (ActivityStreams 2 Group) and the membership (W3C ORG)
+# are owned by the module group (fs-module-group 0.2.0); the person by the module person. No copy of person data here.
+# Not stable yet and therefore locked in the frontend (no command served): nesting (child, move under) and invitations. See CHANGELOG 0.0.3.
+schema = 2
+
+[program]
+name = "groups"
+version = "0.0.3"
+skeleton = "0.1.0"
+# Needs a starter that draws the frames `split` and the block `toolbar` (checked with fs-starter 0.0.19; 0.0.16 cannot).
+starter_min = "0.0.19"
+capability = "groups"
+categories = ["Office", "ContactManagement"]
+"fs:link" = "*=linked,process"
+summary = { en = "Groups and their members", de = "Gruppen und ihre Mitglieder" }
+description = { en = "Keep groups and their members: list, show, add, change and delete.", de = "Gruppen und ihre Mitglieder führen: auflisten, ansehen, anlegen, ändern und löschen." }
+
+[contract]
+version = "0.1"
+id = "0x07aa7645a68de1fd"
+
+# Art 1: the module group owns Group and Membership. Floor 0.2.0 = first state on fs-interfaces 0.6 (NOT tagged yet).
+[[module]]
+name = "group"
+kind = "standard"
+version = "0.2.0"
+
+# Art 1: the module person owns the person; a member is a reference to it, its name is asked of this module. group 0.2.0 requires >= 0.5.0.
+[[module]]
+name = "person"
+kind = "standard"
+version = "0.5.0"
+
+[[type]]
+name = "Group"
+module = "group"
+
+[[type]]
+name = "Membership"
+module = "group"
+
+# One manager frontend; members, former members and trash are VIEWS inside it.
+[[frontend]]
+standard = "groups-manager"
+layout = "forms/groups.toml"
+covers = "all"
+recommended = true
+
+
+[ci]
+release = "5e9f6cf3db59d2fa5b7935977055baf25d60c63b"

@@ -1,0 +1,692 @@
+# DRAFT (08.12.2026, workflow frontend-beschreiben; AI help: Claude Sonnet 5.5). The ONE groups frontend, a manager: groups on the left,
+# the chosen group and its members on the right. Replaces the four layout drafts fs-kernel-forms forms/groups/G-F1..G-F4.
+# Pattern: Prototype - shaped after the template `manager` of fs-forms. Deviation: not a fill, because a fill cannot insert a third source
+# and pane yet (op `insert` does not act); it goes back to a fill when it can.
+# Module group 0.2.0 (catalog/forms.json: rows Group, rows Membership, single-record Group). Menu tree: .scratch/katalog-plan/bilder/groups.
+# Command words come from the module (no label here). A command no module serves keeps its line locked ("not finished yet").
+# Person: the column `who` of a membership is a REFERENCE; its name is asked of the module person (CUT-reference-names). Nothing of a person is kept here.
+schema = 4
+kind = "frontend"
+id = "groups-manager"
+extends = "net.freesynergy.Groups"
+exec = "fs-forms-run"
+title = "groups-manager-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "group@>=0.1.1, <0.2.0"
+
+[[requires]]
+elem = "requires:2"
+contract = "person@>=0.0.3, <0.1.0"
+
+[[source]]
+elem = "source:1"
+n = 1
+contract = "group@>=0.1.1, <0.2.0"
+type = "Group"
+scope = "groups"
+
+[[source]]
+elem = "source:2"
+n = 2
+contract = "group@>=0.1.1, <0.2.0"
+type = "Group"
+scope = "{selected-list}"
+
+[[source]]
+elem = "source:3"
+n = 3
+contract = "group@>=0.1.1, <0.2.0"
+type = "Membership"
+scope = "members?group={selected-list}"
+
+[[source]]
+elem = "source:4"
+n = 4
+contract = "group@>=0.1.1, <0.2.0"
+type = "Membership"
+scope = "members?group={selected-list}&filter=former"
+
+[[source]]
+elem = "source:5"
+n = 5
+contract = "group@>=0.1.1, <0.2.0"
+type = "Group"
+scope = "groups?trash=only"
+
+[[menu]]
+elem = "menu:program"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:group"
+kind = "menu"
+label = "groups-menu-group"
+
+[[menu.entries]]
+elem = "menu:group.create"
+kind = "command"
+source = 1
+command = "group.create"
+key = "ctrl+n"
+
+[[menu.entries]]
+elem = "menu:group.child"
+kind = "command"
+source = 1
+command = "group.child.create"
+on = "selected"
+label = "groups-soon-child"
+
+[[menu.entries]]
+elem = "menu:group.update"
+kind = "command"
+source = 1
+command = "group.update"
+on = "selected"
+
+[[menu.entries]]
+elem = "menu:group.nest"
+kind = "command"
+source = 1
+command = "group.parent.set"
+on = "selected"
+label = "groups-soon-nest"
+
+[[menu.entries]]
+elem = "menu:group.find"
+kind = "command"
+source = 1
+command = "group.find"
+label = "groups-soon-find"
+key = "ctrl+f"
+
+[[menu.entries]]
+elem = "menu:group.delete"
+kind = "command"
+source = 1
+command = "group.delete"
+on = "selected"
+
+[[menu.entries]]
+elem = "menu:group.restore"
+kind = "command"
+source = 5
+command = "group.restore"
+on = "selected"
+
+[[menu]]
+elem = "menu:member"
+kind = "menu"
+label = "groups-menu-member"
+
+[[menu.entries]]
+elem = "menu:member.add"
+kind = "command"
+source = 3
+command = "group.member.add"
+
+[[menu.entries]]
+elem = "menu:member.role"
+kind = "command"
+source = 3
+command = "group.member.role"
+on = "selected"
+
+[[menu.entries]]
+elem = "menu:member.remove"
+kind = "command"
+source = 3
+command = "group.member.remove"
+on = "selected"
+
+[[menu.entries]]
+elem = "menu:member.invite"
+kind = "command"
+source = 3
+command = "group.member.invite"
+label = "groups-soon-invite"
+
+[[menu.entries]]
+elem = "menu:member.open"
+kind = "command"
+source = 3
+command = "person.open"
+on = "selected"
+label = "groups-soon-person"
+
+[[menu]]
+elem = "menu:view"
+kind = "menu"
+label = "groups-menu-view"
+
+[[menu.entries]]
+elem = "menu:view.members"
+kind = "view"
+label = "groups-view-members"
+view = "members"
+key = "alt+1"
+
+[[menu.entries]]
+elem = "menu:view.former"
+kind = "view"
+label = "groups-view-former"
+view = "former"
+key = "alt+2"
+
+[[menu.entries]]
+elem = "menu:view.trash"
+kind = "view"
+label = "groups-view-trash"
+view = "trash"
+key = "alt+3"
+
+[[menu]]
+elem = "menu:help"
+kind = "standard-help"
+
+[[page]]
+elem = "page:members"
+page = "members"
+frame = "workbench"
+navigation = "list-detail"
+
+[[page.place]]
+elem = "block:members/toolbar"
+at = "toolbar"
+block = "toolbar"
+source = 1
+
+[[page.place]]
+elem = "frame:members/split"
+at = "main"
+frame = "split"
+set = { axis = "row", sizes = "35 65" }
+
+[[page.place.place]]
+elem = "block:members/list"
+at = "pane"
+block = "grid"
+source = 1
+set = { columns = "kind members" }
+
+[[page.place.place]]
+elem = "frame:members/right"
+at = "pane"
+frame = "split"
+set = { axis = "column", sizes = "35 65" }
+
+[[page.place.place.place]]
+elem = "block:members/detail"
+at = "pane"
+block = "detail-page"
+source = 2
+title = "groups-detail-title"
+text = "groups-detail-text"
+
+[[page.place.place.place]]
+elem = "block:members/members"
+at = "pane"
+block = "grid"
+source = 3
+title = "groups-view-members"
+set = { columns = "who role" }
+
+[[page.place]]
+elem = "block:members/empty"
+at = "empty"
+block = "empty-state"
+title = "groups-members-empty-title"
+text = "groups-members-empty-text"
+
+[[page.place]]
+elem = "block:members/partial"
+at = "partial"
+block = "partial-notice"
+
+[[page]]
+elem = "page:former"
+page = "former"
+frame = "workbench"
+navigation = "list-detail"
+
+[[page.place]]
+elem = "block:former/toolbar"
+at = "toolbar"
+block = "toolbar"
+source = 1
+
+[[page.place]]
+elem = "frame:former/split"
+at = "main"
+frame = "split"
+set = { axis = "row", sizes = "35 65" }
+
+[[page.place.place]]
+elem = "block:former/list"
+at = "pane"
+block = "grid"
+source = 1
+set = { columns = "kind members" }
+
+[[page.place.place]]
+elem = "frame:former/right"
+at = "pane"
+frame = "split"
+set = { axis = "column", sizes = "35 65" }
+
+[[page.place.place.place]]
+elem = "block:former/detail"
+at = "pane"
+block = "detail-page"
+source = 2
+title = "groups-detail-title"
+text = "groups-detail-text"
+
+[[page.place.place.place]]
+elem = "block:former/members"
+at = "pane"
+block = "grid"
+source = 4
+title = "groups-view-former"
+set = { columns = "who role" }
+
+[[page.place]]
+elem = "block:former/empty"
+at = "empty"
+block = "empty-state"
+title = "groups-former-empty-title"
+text = "groups-former-empty-text"
+
+[[page.place]]
+elem = "block:former/partial"
+at = "partial"
+block = "partial-notice"
+
+[[page]]
+elem = "page:trash"
+page = "trash"
+frame = "workbench"
+navigation = "list-detail"
+
+[[page.place]]
+elem = "block:trash/main"
+at = "main"
+block = "grid"
+source = 5
+set = { columns = "kind members" }
+
+[[page.place]]
+elem = "block:trash/empty"
+at = "empty"
+block = "empty-state"
+title = "groups-trash-empty-title"
+text = "groups-trash-empty-text"
+
+[[page.place]]
+elem = "block:trash/partial"
+at = "partial"
+block = "partial-notice"
+
+[[action]]
+elem = "action:create-first"
+at = "block:members/empty"
+trigger = "activate"
+source = 1
+command = "group.create"
+
+[[action]]
+elem = "action:toolbar.create"
+at = "block:members/toolbar"
+trigger = "menu"
+source = 1
+command = "group.create"
+
+[[action]]
+elem = "action:toolbar.update"
+at = "block:members/toolbar"
+trigger = "menu"
+source = 1
+command = "group.update"
+
+[[action]]
+elem = "action:toolbar.delete"
+at = "block:members/toolbar"
+trigger = "menu"
+source = 1
+command = "group.delete"
+confirm = "confirm"
+
+[[action]]
+elem = "action:update"
+at = "block:members/detail"
+trigger = "menu"
+source = 2
+command = "group.update"
+
+[[action]]
+elem = "action:delete"
+at = "block:members/detail"
+trigger = "menu"
+source = 2
+command = "group.delete"
+confirm = "confirm"
+
+[[action]]
+elem = "action:member.add"
+at = "block:members/members"
+trigger = "menu"
+source = 3
+command = "group.member.add"
+
+[[action]]
+elem = "action:member.role"
+at = "block:members/members"
+trigger = "menu"
+source = 3
+command = "group.member.role"
+
+[[action]]
+elem = "action:member.remove"
+at = "block:members/members"
+trigger = "menu"
+source = 3
+command = "group.member.remove"
+confirm = "confirm"
+
+[[action]]
+elem = "action:restore"
+at = "block:trash/main"
+trigger = "menu"
+source = 5
+command = "group.restore"
+
+[[view]]
+elem = "view:members"
+view = "members"
+
+[[view]]
+elem = "view:former"
+view = "former"
+
+[[view]]
+elem = "view:trash"
+view = "trash"
+
+# Sample data (--sample-data): generated, never real people, the same on every run. No fixed sample of groups exists yet (card).
+[sample]
+seed = 9
+anchor = { month = "2026-11", zone = "Europe/Berlin" }
+
+[[sample.set]]
+source = 1
+form = "rows@^1.0.0"
+type = "Group"
+count = 6
+
+[[sample.set]]
+source = 2
+form = "single-record@^1.2.0"
+type = "Group"
+full = true
+fields = ["kind", "description", "created", "members"]
+
+[[sample.set]]
+source = 3
+form = "rows@^1.0.0"
+type = "Membership"
+count = 8
+
+[[sample.set]]
+source = 4
+form = "rows@^1.0.0"
+type = "Membership"
+count = 2
+
+[[sample.set]]
+source = 5
+form = "rows@^1.0.0"
+type = "Group"
+count = 2
+
+[[message]]
+elem = "message:groups-manager-title/de"
+key = "groups-manager-title"
+lang = "de"
+text = "FreeSynergy Gruppen"
+
+[[message]]
+elem = "message:groups-manager-title/en"
+key = "groups-manager-title"
+lang = "en"
+text = "FreeSynergy Groups"
+
+[[message]]
+elem = "message:groups-menu-group/de"
+key = "groups-menu-group"
+lang = "de"
+text = "Gruppe"
+
+[[message]]
+elem = "message:groups-menu-group/en"
+key = "groups-menu-group"
+lang = "en"
+text = "Group"
+
+[[message]]
+elem = "message:groups-menu-member/de"
+key = "groups-menu-member"
+lang = "de"
+text = "Mitglied"
+
+[[message]]
+elem = "message:groups-menu-member/en"
+key = "groups-menu-member"
+lang = "en"
+text = "Member"
+
+[[message]]
+elem = "message:groups-menu-view/de"
+key = "groups-menu-view"
+lang = "de"
+text = "Ansicht"
+
+[[message]]
+elem = "message:groups-menu-view/en"
+key = "groups-menu-view"
+lang = "en"
+text = "View"
+
+[[message]]
+elem = "message:groups-view-members/de"
+key = "groups-view-members"
+lang = "de"
+text = "Mitglieder"
+
+[[message]]
+elem = "message:groups-view-members/en"
+key = "groups-view-members"
+lang = "en"
+text = "Members"
+
+[[message]]
+elem = "message:groups-view-former/de"
+key = "groups-view-former"
+lang = "de"
+text = "Ehemalige"
+
+[[message]]
+elem = "message:groups-view-former/en"
+key = "groups-view-former"
+lang = "en"
+text = "Former members"
+
+[[message]]
+elem = "message:groups-view-trash/de"
+key = "groups-view-trash"
+lang = "de"
+text = "Papierkorb"
+
+[[message]]
+elem = "message:groups-view-trash/en"
+key = "groups-view-trash"
+lang = "en"
+text = "Trash"
+
+[[message]]
+elem = "message:groups-soon-child/de"
+key = "groups-soon-child"
+lang = "de"
+text = "Neue Untergruppe"
+
+[[message]]
+elem = "message:groups-soon-child/en"
+key = "groups-soon-child"
+lang = "en"
+text = "New sub-group"
+
+[[message]]
+elem = "message:groups-soon-nest/de"
+key = "groups-soon-nest"
+lang = "de"
+text = "Unter Gruppe einhängen"
+
+[[message]]
+elem = "message:groups-soon-nest/en"
+key = "groups-soon-nest"
+lang = "en"
+text = "Move under a group"
+
+[[message]]
+elem = "message:groups-soon-find/de"
+key = "groups-soon-find"
+lang = "de"
+text = "Gruppen suchen"
+
+[[message]]
+elem = "message:groups-soon-find/en"
+key = "groups-soon-find"
+lang = "en"
+text = "Find groups"
+
+[[message]]
+elem = "message:groups-soon-invite/de"
+key = "groups-soon-invite"
+lang = "de"
+text = "Einladen"
+
+[[message]]
+elem = "message:groups-soon-invite/en"
+key = "groups-soon-invite"
+lang = "en"
+text = "Invite"
+
+[[message]]
+elem = "message:groups-soon-person/de"
+key = "groups-soon-person"
+lang = "de"
+text = "Person öffnen"
+
+[[message]]
+elem = "message:groups-soon-person/en"
+key = "groups-soon-person"
+lang = "en"
+text = "Open person"
+
+[[message]]
+elem = "message:groups-detail-title/de"
+key = "groups-detail-title"
+lang = "de"
+text = "Keine Gruppe gewählt"
+
+[[message]]
+elem = "message:groups-detail-title/en"
+key = "groups-detail-title"
+lang = "en"
+text = "No group chosen"
+
+[[message]]
+elem = "message:groups-detail-text/de"
+key = "groups-detail-text"
+lang = "de"
+text = "Wähle eine Gruppe aus der Liste."
+
+[[message]]
+elem = "message:groups-detail-text/en"
+key = "groups-detail-text"
+lang = "en"
+text = "Choose a group from the list."
+
+[[message]]
+elem = "message:groups-members-empty-title/de"
+key = "groups-members-empty-title"
+lang = "de"
+text = "Noch keine Gruppen"
+
+[[message]]
+elem = "message:groups-members-empty-title/en"
+key = "groups-members-empty-title"
+lang = "en"
+text = "No groups yet"
+
+[[message]]
+elem = "message:groups-members-empty-text/de"
+key = "groups-members-empty-text"
+lang = "de"
+text = "Lege die erste Gruppe an."
+
+[[message]]
+elem = "message:groups-members-empty-text/en"
+key = "groups-members-empty-text"
+lang = "en"
+text = "Create the first group."
+
+[[message]]
+elem = "message:groups-former-empty-title/de"
+key = "groups-former-empty-title"
+lang = "de"
+text = "Noch keine Gruppen"
+
+[[message]]
+elem = "message:groups-former-empty-title/en"
+key = "groups-former-empty-title"
+lang = "en"
+text = "No groups yet"
+
+[[message]]
+elem = "message:groups-former-empty-text/de"
+key = "groups-former-empty-text"
+lang = "de"
+text = "Ehemalige Mitglieder stehen bei ihrer Gruppe."
+
+[[message]]
+elem = "message:groups-former-empty-text/en"
+key = "groups-former-empty-text"
+lang = "en"
+text = "Former members stand with their group."
+
+[[message]]
+elem = "message:groups-trash-empty-title/de"
+key = "groups-trash-empty-title"
+lang = "de"
+text = "Der Papierkorb ist leer"
+
+[[message]]
+elem = "message:groups-trash-empty-title/en"
+key = "groups-trash-empty-title"
+lang = "en"
+text = "The trash is empty"
+
+[[message]]
+elem = "message:groups-trash-empty-text/de"
+key = "groups-trash-empty-text"
+lang = "de"
+text = "Gelöschte Gruppen bleiben hier eine Weile."
+
+[[message]]
+elem = "message:groups-trash-empty-text/en"
+key = "groups-trash-empty-text"
+lang = "en"
+text = "Deleted groups stay here for a while."

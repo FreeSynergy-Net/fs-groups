@@ -1,12 +1,26 @@
 # Changelog
 
-## Unreleased
+## 0.0.3
 
 ### English
-- Removed the crates `fs-groups-testdata` and `fs-groups-people`: no crate used them. The contract, the fake provider and the conformance rules live in `fs-interfaces` (`fs-group-directory`). Not there: the three AI rule files (`conformance/rules_ai*.rs`, 556 lines); they stay readable at commit 4b9a949 for the guard module. No program behaviour changes.
+- fs-groups holds no code any more; it is a data package. Removed: `crates/` (core, server, window, tests; 147 Rust files), `Cargo.*`, `.cargo/`, `clippy.toml`, empty placeholder folders. State before: commit `fe2fffe7911ff1ec55a11ff4546ce1945813b545` (in the Git history).
+- Frontend `groups-manager` (`forms/groups.toml`): groups, the chosen group and its members; views members, former members, trash. On the module `group` 0.2.0 (`fs-module-group >= 0.2.0`) and `person` 0.5.0.
+- Bound (stable): group create, change, delete, restore; member add, change role, remove, list.
+- Locked, shown as "not finished yet", no command served: sub-group, move under a group, invitations, find groups, open person. They unlock when the module serves them stably.
+- Will change soon (module group / person): the member is a reference to a person (`who`, then the parameter `person` of `group.member.add` becomes a reference type); role, kind and state become choices. They are kept as parameters that are easy to change.
+- Not available from this package any more: the command line, the local socket server, delegations. No data migration.
+- Requires `fs-starter >= 0.0.19` (draws `split` and `toolbar`). CI and generated files at fs-tool-release `5e9f6cf3db59d2fa5b7935977055baf25d60c63b`.
+- Written with AI help (Claude).
 
 ### Deutsch
-- Die crates `fs-groups-testdata` und `fs-groups-people` sind entfernt: kein crate nutzte sie. Vertrag, Fake-Anbieter und Konformitätsregeln liegen in `fs-interfaces` (`fs-group-directory`). Dort nicht enthalten: die drei Dateien mit KI-Regeln (`conformance/rules_ai*.rs`, 556 Zeilen); sie bleiben am commit 4b9a949 lesbar, für das guard-module. Das Verhalten des Programms ändert sich nicht.
+- fs-groups enthält keinen Code mehr; es ist ein Daten-Paket. Entfernt: `crates/` (Kern, Server, Fenster, Tests; 147 Rust-Dateien), `Cargo.*`, `.cargo/`, `clippy.toml`, leere Platzhalter-Ordner. Stand davor: commit `fe2fffe7911ff1ec55a11ff4546ce1945813b545` (in der Git-Historie).
+- Frontend `groups-manager` (`forms/groups.toml`): Gruppen, die gewählte Gruppe und ihre Mitglieder; Ansichten Mitglieder, Ehemalige, Papierkorb. Auf dem module `group` 0.2.0 und `person` 0.5.0.
+- Angebunden (stabil): Gruppe anlegen, ändern, löschen, wiederherstellen; Mitglied hinzufügen, Rolle ändern, entfernen, auflisten.
+- Gesperrt, als „noch nicht fertig“ gezeigt, kein Befehl bedient: Untergruppe, unter Gruppe einhängen, Einladungen, Gruppen suchen, Person öffnen. Sie werden frei, wenn das module sie stabil bedient.
+- Ändert sich bald (module group / person): das Mitglied wird ein Verweis auf eine Person (`who`, dann wird der Parameter `person` von `group.member.add` ein Verweis-Typ); Rolle, Art und Zustand werden Auswahlfelder. Sie bleiben als leicht änderbare Parameter.
+- Aus diesem Paket nicht mehr verfügbar: die Kommandozeile, der lokale Socket-Server, Delegationen. Keine Datenübernahme.
+- Verlangt `fs-starter >= 0.0.19` (zeichnet `split` und `toolbar`). CI und erzeugte Dateien auf fs-tool-release `5e9f6cf3db59d2fa5b7935977055baf25d60c63b`.
+- Mit KI-Hilfe geschrieben (Claude).
 
 ## 0.0.2
 
