@@ -1,6 +1,6 @@
 # Blueprint of fs-groups (schema 2, data-only package; AI help: Claude Sonnet 5.5). The group (ActivityStreams 2 Group) and the membership (W3C ORG)
 # are owned by the module group (fs-module-group 0.2.1); the person by the module person. No copy of person data here.
-# Checked against fs-kernel-forms v0.7.0 e01cc996 (manager template and schema 4 unchanged since v0.4.0).
+# Checked against fs-kernel-forms git tag v0.7.0 (e01cc996c314192145cdfb80c7ead15e7f763729) (manager template and schema 4 unchanged since v0.4.0).
 # Not stable yet and therefore locked in the frontend (no command served): nesting (child, move under) and invitations. See CHANGELOG 0.0.3.
 schema = 2
 
