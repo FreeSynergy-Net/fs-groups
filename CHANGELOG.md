@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.4
+
+### English
+- Release pin moved to fs-tool-release 485c3fef (the catalog there knows module group 0.2.1 and person 0.5.0). v0.0.3 was tagged but its release run failed ("module group is not in the catalog", old pin 5e9f6cf3); it is never reused. Content is the same as 0.0.3 (written with AI help, Claude Sonnet 5.5).
+
+### Deutsch
+- Der Release-Pin steht jetzt auf fs-tool-release 485c3fef (dessen Katalog kennt module group 0.2.1 und person 0.5.0). v0.0.3 ist getaggt, sein Release-Lauf schlug aber fehl (alter Pin); der Tag wird nie wiederverwendet. Inhalt wie 0.0.3.
+
 ## 0.0.3
 
 ### English
