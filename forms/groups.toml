@@ -2,8 +2,10 @@
 # the chosen group and its members on the right. Replaces the four layout drafts fs-kernel-forms forms/groups/G-F1..G-F4.
 # Pattern: Prototype - shaped after the template `manager` of fs-forms. Deviation: not a fill, because a fill cannot insert a third source
 # and pane yet (op `insert` does not act); it goes back to a fill when it can.
-# Module group 0.2.0 (catalog/forms.json: rows Group, rows Membership, single-record Group). Menu tree: .scratch/katalog-plan/bilder/groups.
+# Module group 0.2.1 (catalog/forms.json: rows Group, rows Membership, single-record Group). Menu tree: .scratch/katalog-plan/bilder/groups.
 # Command words come from the module (no label here). A command no module serves keeps its line locked ("not finished yet").
+# Reference names (group 0.2.1): Membership.who declares the target Person; `group.member.add` takes `person` as a reference (sets `who`); role and state are choices
+# with words from the module (nothing spelled here). The group `kind` stays free text in the module (open set), so it is no choice here.
 # Person: the column `who` of a membership is a REFERENCE; its name is asked of the module person (CUT-reference-names). Nothing of a person is kept here.
 schema = 4
 kind = "frontend"
