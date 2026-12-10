@@ -5,9 +5,6 @@
 ### English
 - The manifest `[ci] release` now says e701f1c1 too (it still said 5e9f6cf3 while the workflows were already on e701f1c1). Checked against fs-kernel-forms v0.7.0 (e01cc996): the manager template and schema 4 are unchanged since v0.4.0, so `forms/groups.toml` needs no change. Generated files regenerated (new version). Content is the same as 0.0.4 (written with AI help, Claude Sonnet 5.5).
 
-### Deutsch
-- Gegen fs-kernel-forms v0.7.0 (e01cc996) geprüft: Manager-Vorlage und Schema 4 sind seit v0.4.0 unverändert, `forms/groups.toml` bleibt. Erzeugte Dateien neu geschrieben (neue Version). Inhalt wie 0.0.4.
-
 ## 0.0.4
 
 ### English
