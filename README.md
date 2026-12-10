@@ -10,7 +10,7 @@ ActivityStreams 2 `Group` and the W3C ORG `Membership`); the program is the desc
 The package is one noarch RPM `fs-groups` (built by CI on a tag). It needs a host that draws the frames `split` and the block `toolbar`
 (`fs-starter >= 0.0.19`).
 
-**State:** 0.0.3 is not released yet. Nesting (sub-groups, move under a group) and invitations are shown as locked lines ("not finished yet"): the module does not serve them in a stable form.
+**State:** 0.0.4 is the first release on the new module (v0.0.3 failed its release run: old pin, no group in the catalog). Nesting (sub-groups, move under a group) and invitations are shown as locked lines ("not finished yet"): the module does not serve them in a stable form.
 
 ## What moved
 
