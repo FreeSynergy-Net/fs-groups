@@ -2,6 +2,7 @@
 # the chosen group and its members on the right. Replaces the four layout drafts fs-kernel-forms forms/groups/G-F1..G-F4.
 # Pattern: Prototype - shaped after the template `manager` of fs-forms. Deviation: not a fill, because a fill cannot insert a third source
 # and pane yet (op `insert` does not act); it goes back to a fill when it can.
+# Contract ranges (`group@`, `person@`) name the CONTRACT version of the module (commands.json `contract_version`), not the module version: group contract 0.1.1 is served by module 0.2.1 to 0.3.4; person contract 0.0.4 = module person 0.5.0 (the floor group 0.2.1 requires).
 # Module group 0.2.1 (catalog/forms.json: rows Group, rows Membership, single-record Group). Menu tree: .scratch/katalog-plan/bilder/groups.
 # Command words come from the module (no label here). A command no module serves keeps its line locked ("not finished yet").
 # Reference names (group 0.2.1): Membership.who declares the target Person; `group.member.add` takes `person` as a reference (sets `who`); role and state are choices
@@ -21,7 +22,7 @@ contract = "group@>=0.1.1, <0.2.0"
 
 [[requires]]
 elem = "requires:2"
-contract = "person@>=0.0.3, <0.1.0"
+contract = "person@>=0.0.4, <0.1.0"
 
 [[source]]
 elem = "source:1"
@@ -129,12 +130,14 @@ elem = "menu:member.add"
 kind = "command"
 source = 3
 command = "group.member.add"
+label = "groups-member-add"
 
 [[menu.entries]]
 elem = "menu:member.role"
 kind = "command"
 source = 3
 command = "group.member.role"
+label = "groups-member-role"
 on = "selected"
 
 [[menu.entries]]
@@ -142,6 +145,7 @@ elem = "menu:member.remove"
 kind = "command"
 source = 3
 command = "group.member.remove"
+label = "groups-member-remove"
 on = "selected"
 
 [[menu.entries]]
@@ -488,6 +492,42 @@ elem = "message:groups-menu-member/en"
 key = "groups-menu-member"
 lang = "en"
 text = "Member"
+
+[[message]]
+elem = "message:groups-member-add/de"
+key = "groups-member-add"
+lang = "de"
+text = "Mitglied aufnehmen"
+
+[[message]]
+elem = "message:groups-member-add/en"
+key = "groups-member-add"
+lang = "en"
+text = "Add member"
+
+[[message]]
+elem = "message:groups-member-role/de"
+key = "groups-member-role"
+lang = "de"
+text = "Rolle ändern"
+
+[[message]]
+elem = "message:groups-member-role/en"
+key = "groups-member-role"
+lang = "en"
+text = "Change role"
+
+[[message]]
+elem = "message:groups-member-remove/de"
+key = "groups-member-remove"
+lang = "de"
+text = "Mitglied entfernen"
+
+[[message]]
+elem = "message:groups-member-remove/en"
+key = "groups-member-remove"
+lang = "en"
+text = "Remove member"
 
 [[message]]
 elem = "message:groups-menu-view/de"
