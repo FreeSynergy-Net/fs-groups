@@ -149,8 +149,7 @@ on = "selected"
 elem = "menu:member.invite"
 kind = "command"
 source = 3
-command = "group.member.invite"
-label = "groups-soon-invite"
+command = "invitation.send"
 
 [[menu.entries]]
 elem = "menu:member.open"
@@ -573,18 +572,6 @@ elem = "message:groups-soon-find/en"
 key = "groups-soon-find"
 lang = "en"
 text = "Find groups"
-
-[[message]]
-elem = "message:groups-soon-invite/de"
-key = "groups-soon-invite"
-lang = "de"
-text = "Einladen"
-
-[[message]]
-elem = "message:groups-soon-invite/en"
-key = "groups-soon-invite"
-lang = "en"
-text = "Invite"
 
 [[message]]
 elem = "message:groups-soon-person/de"
