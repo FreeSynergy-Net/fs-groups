@@ -130,14 +130,12 @@ elem = "menu:member.add"
 kind = "command"
 source = 3
 command = "group.member.add"
-label = "groups-member-add"
 
 [[menu.entries]]
 elem = "menu:member.role"
 kind = "command"
 source = 3
 command = "group.member.role"
-label = "groups-member-role"
 on = "selected"
 
 [[menu.entries]]
@@ -145,7 +143,6 @@ elem = "menu:member.remove"
 kind = "command"
 source = 3
 command = "group.member.remove"
-label = "groups-member-remove"
 on = "selected"
 
 [[menu.entries]]
@@ -492,42 +489,6 @@ elem = "message:groups-menu-member/en"
 key = "groups-menu-member"
 lang = "en"
 text = "Member"
-
-[[message]]
-elem = "message:groups-member-add/de"
-key = "groups-member-add"
-lang = "de"
-text = "Mitglied aufnehmen"
-
-[[message]]
-elem = "message:groups-member-add/en"
-key = "groups-member-add"
-lang = "en"
-text = "Add member"
-
-[[message]]
-elem = "message:groups-member-role/de"
-key = "groups-member-role"
-lang = "de"
-text = "Rolle ändern"
-
-[[message]]
-elem = "message:groups-member-role/en"
-key = "groups-member-role"
-lang = "en"
-text = "Change role"
-
-[[message]]
-elem = "message:groups-member-remove/de"
-key = "groups-member-remove"
-lang = "de"
-text = "Mitglied entfernen"
-
-[[message]]
-elem = "message:groups-member-remove/en"
-key = "groups-member-remove"
-lang = "en"
-text = "Remove member"
 
 [[message]]
 elem = "message:groups-menu-view/de"
