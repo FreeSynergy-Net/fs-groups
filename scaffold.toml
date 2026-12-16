@@ -6,12 +6,12 @@ schema = 2
 
 [program]
 name = "groups"
-version = "0.0.5"
+version = "0.0.6"
 skeleton = "0.1.0"
-# Needs a starter that draws the frames `split` and the block `toolbar` (checked with fs-starter 0.0.19; 0.0.16 cannot).
-starter_min = "0.0.19"
 capability = "groups"
 categories = ["Office", "ContactManagement"]
+# Needs fs-starter 0.8.0 or newer (its `--only-modules DIR` runs a window against the real unpacked modules; frames `split` and block `toolbar` are drawn since 0.0.19).
+starter_min = "0.8.0"
 "fs:link" = "*=linked,process"
 summary = { en = "Groups and their members", de = "Gruppen und ihre Mitglieder" }
 description = { en = "Keep groups and their members: list, show, add, change and delete.", de = "Gruppen und ihre Mitglieder führen: auflisten, ansehen, anlegen, ändern und löschen." }
@@ -19,6 +19,10 @@ description = { en = "Keep groups and their members: list, show, add, change and
 [contract]
 version = "0.1"
 id = "0x07aa7645a68de1fd"
+
+
+[ci]
+release = "e701f1c18eb55c68d5448cda6a2c41e3fbd703da"
 
 # Art 1: the module group owns Group and Membership. Floor 0.3.5 (member.add on the members page; invitations served since 0.3.x); 0.2.1 was reference names (Membership.who -> Person, member.add `person` a reference, role/state choices); fs-module-group v0.2.1 is tagged.
 [[module]]
@@ -46,7 +50,3 @@ standard = "groups-manager"
 layout = "forms/groups.toml"
 covers = "all"
 recommended = true
-
-
-[ci]
-release = "e701f1c18eb55c68d5448cda6a2c41e3fbd703da"

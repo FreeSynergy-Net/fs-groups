@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.6
+
+### English
+- Working version, only lightly tested, may change.
+- Requires `fs-starter >= 0.8.0` (was 0.0.19): the 0.8.0 starter can run a window against the real unpacked modules (`--only-modules DIR`). The module floors stay (`fs-module-group >= 0.3.5`, `fs-module-person >= 0.5.0`). Pin only, no code change in this program; `scaffold.toml` is in canonical form again (`fs-blueprint fmt`), generated files regenerated (`windows.yml` kept as on main).
+- Checked with the real modules: the 0.8.0 starter `--only-modules` window opens and reads against the real `group` 0.4.0 and `person` (empty state, own data and runtime dir). Not proven: create, change, delete members; a COLD first start can show `host-notice-data-unreachable module=group cause=start` (the service is up a moment later; the second start works): a card for the starter.
+- Written with AI help (Claude).
+
 ## 0.0.5
 
 ### English
