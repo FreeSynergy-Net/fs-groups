@@ -22,7 +22,7 @@ id = "0x07aa7645a68de1fd"
 
 
 [ci]
-release = "d218552ddccb10c3c339e33181c8df379cd1fe86"
+release = "d2a5b2da4ef1407f50a69c8b9d01cd9822c24640"
 
 # Art 1: the module group owns Group and Membership. Floor 0.3.5 (member.add on the members page; invitations served since 0.3.x); 0.2.1 was reference names (Membership.who -> Person, member.add `person` a reference, role/state choices); fs-module-group v0.2.1 is tagged.
 [[module]]
