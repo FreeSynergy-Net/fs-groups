@@ -680,3 +680,51 @@ elem = "message:groups-trash-empty-text/en"
 key = "groups-trash-empty-text"
 lang = "en"
 text = "Deleted groups stay here for a while."
+
+[[message]]
+elem = "message:group-create/de"
+key = "group-create"
+lang = "de"
+text = "Neue Gruppe"
+
+[[message]]
+elem = "message:group-create/en"
+key = "group-create"
+lang = "en"
+text = "New group"
+
+[[message]]
+elem = "message:group-update/de"
+key = "group-update"
+lang = "de"
+text = "Gruppe ändern"
+
+[[message]]
+elem = "message:group-update/en"
+key = "group-update"
+lang = "en"
+text = "Change group"
+
+[[message]]
+elem = "message:group-delete/de"
+key = "group-delete"
+lang = "de"
+text = "Gruppe löschen"
+
+[[message]]
+elem = "message:group-delete/en"
+key = "group-delete"
+lang = "en"
+text = "Delete group"
+
+[[message]]
+elem = "message:group-restore/de"
+key = "group-restore"
+lang = "de"
+text = "Gruppe wiederherstellen"
+
+[[message]]
+elem = "message:group-restore/en"
+key = "group-restore"
+lang = "en"
+text = "Restore group"
