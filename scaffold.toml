@@ -6,7 +6,7 @@ schema = 2
 
 [program]
 name = "groups"
-version = "0.0.6"
+version = "0.0.7"
 skeleton = "0.1.0"
 capability = "groups"
 categories = ["Office", "ContactManagement"]
@@ -22,7 +22,7 @@ id = "0x07aa7645a68de1fd"
 
 
 [ci]
-release = "e701f1c18eb55c68d5448cda6a2c41e3fbd703da"
+release = "d218552ddccb10c3c339e33181c8df379cd1fe86"
 
 # Art 1: the module group owns Group and Membership. Floor 0.3.5 (member.add on the members page; invitations served since 0.3.x); 0.2.1 was reference names (Membership.who -> Person, member.add `person` a reference, role/state choices); fs-module-group v0.2.1 is tagged.
 [[module]]

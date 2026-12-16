@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.7
+
+### English
+- Working version, only lightly tested, may change.
+- Release signed with a purpose: the release workflow is pinned to `fs-tool-release` d218552d, so `packages` 0.3.0 accepts the package. Pin only, no code change in this program. Checked: not run here beyond `fs-blueprint check`; the release itself is not yet run. Written with AI help (Claude Sonnet 5.5).
+
 ## 0.0.6
 
 ### English
