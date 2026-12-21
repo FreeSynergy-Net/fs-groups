@@ -11,3 +11,77 @@ These are the open items for this repo, moved here from the central checklist on
 - [ ] 14.12. Menu ids in `forms/groups.toml` are raw command keys (`group.member.add`); the host adds the module name itself (fs-kernel-starter `read_ids.rs:18`, host id `group.group.member.add`): do not rename them (same rule as fs-people `person.update`).
 - [ ] 14.12. `invitation.send` (menu:member.invite) stays greyed until fs-kernel-interfaces lists `invitation.*` (see the CHECKLIST of fs-kernel-interfaces).
 - [ ] 16.12. INTERIM: the toolbar/menu [[message]] copies (group-create, group-update, group-delete, group-restore, as in this repo) exist only because the host asks the dashed key first; when the host asks the module's own text key `group.cmd.<name>` (or modules ship the dashed key) these [[message]] copies are deleted in the same go. Owner: forms host (C2, fs-kernel-forms crates/fs-forms-run/src/word_key.rs) + module owners.
+- [ ] 21.12. Add-ons on groups and the sole-trader template · Provider functions attach_addon, update_addon, detach_addon (AS2 Group and Organization); template "sole trader" (a group whose only owner is the person); prerequisite for shops and receipts
+- [ ] 21.12. Calendar entries for groups · Group calendars are owned by the group, with a view of own plus group entries; planned in the calendar plan under later
+- [ ] 21.12. Changes reaching outside: group side · groups provide the observer feed (GroupLog changes) that the propagation module reads
+- [ ] 21.12. Commands for nesting and invitations, one per contract method · list of about 16 commands, kinds in commands.json, door rule that an invitee sees only own invitations
+- [ ] 21.12. Contract id and types missing · The repo has no contract id (the manifest has only program and frontend sections); types and contract of the groups are pending
+- [ ] 21.12. Contracts, salary and employment data in a separate security module, not in groups · Later, before V1; membership keeps only role and validity period
+- [ ] 21.12. Default limits for invitation links and membership · Links last 14 days by default (maximum 90); the protocol keeps 12 months; a member needs 14 days of membership before voting
+- [ ] 21.12. Edge and request tables plus rights and log for the group store · run the nesting, direction, leaving, hidden, groups and rights conformance rules green, and remove the local stand-in tests
+- [ ] 21.12. Every local caller of the old groups 0.0.2 program reads all member lists (by design); this ends with the replacement by the group module plus description
+- [ ] 21.12. Existence check failure returns 500 instead of 503 · the member add path reports an unavailable people service as a server error; should give 503 people-unavailable
+- [ ] 21.12. Flat members for edges Kanidm cannot carry · Non-inheriting edges (friend lists with groups) and cycles are computed by the groups module and written as direct members into one flat Kanidm group marked as managed by us; no second rights check in the app
+- [ ] 21.12. Grant to a module principal · groups must allow a grant to module:propagation (Read per connected group, granted and withdrawn by a human with Manage); check whether fs-groups has it, else cut
+- [ ] 21.12. Group 0.3.1 command-help argument · Installed group 0.3.1 rejects the command-help argument; group 0.3.3 must be published
+- [ ] 21.12. Group add greyed until group 0.3.6 and person names · Group add is greyed until group 0.3.6 and the person names route are both on the registry
+- [ ] 21.12. Group as a member (friend lists without a hierarchy): only planned as a kind (PersonArt Group); the fake rejects it with WrongArt · Needed for flat friend groups.
+- [ ] 21.12. Group as a member (umbrella body, limited partner company) · Only after the first shop
+- [ ] 21.12. Group board with a referee for claims · The group's server or instance decides claim conflicts, with sync; must exist before help portal step H5; stage 3
+- [ ] 21.12. Group display for members gets names from the person module per member, never by joining · the member row carries the person id as a reference and the window asks for the name
+- [ ] 21.12. Group human add · Adding a human member via the linked person and group route is not feasible without a linked maker in the group module
+- [ ] 21.12. Group module key_of must use the sort key, not the lowercase name, after the envelope fix · Follow-up of the sorting fix.
+- [ ] 21.12. Group neighbour-read card (group port) and person.facts caller rule · the group must stop calling person.facts over the socket and use people.names.* (Q4)
+- [ ] 21.12. Group nesting and invitations in the group module · implement the two existing contract traits GroupNestings and GroupInvitations for the local group store, with one pending-request base and one mode object per edge
+- [ ] 21.12. Group owners as ADR 0095 · Several owners per group; the creator sets the first owner; three admin levels (admin group for everything, admin group for all groups, each group manages itself); owners always visible; supervised accounts can never be owners
+- [ ] 21.12. Group owns a key via MLS · one group key, each member's copy wrapped with that member's own key; new member: wrap again; member leaves: remove copy and rotate key; without server, ordered by the home role (MLS, RFC 9420)
+- [ ] 21.12. Groups are the foundation like scaffold · People cannot work without groups; groups must become visible soon (research so far has no visible result); a document worked on by a group belongs to the group
+- [ ] 21.12. Groups conversion: blueprint, forms description, zero handcode, release
+- [ ] 21.12. Groups generated headers after the group 0.2.1 floor change · Generated headers carry the old scaffold.toml sha256; CI shows blueprint warn; regenerate with a current fs-blueprint.
+- [ ] 21.12. Groups in a pure single ring have no root, so the parent filter "roots" does not list them; fix in the tree component, without effect on rights or data
+- [ ] 21.12. Groups mirror on the contract · Groups core mirror is to move onto the contract Mirroring trait
+- [ ] 21.12. Groups own calendars, tasks and files · A group may own calendars, tasks and files; ownership is always a person or a group
+- [ ] 21.12. Groups seed data for the window demo · The groups program is a window program with an empty list and no sample data
+- [ ] 21.12. Groups version tasks: pins of the components library to 0.2.2 once the freesynergy registry is in the config; merge two states of the types library (0.0.5 at tag 0.0.6 and 0.0.22); pull the Blinc mirror (205 commits behind upstream)
+- [ ] 21.12. Groups: nesting, invitations, rights and organisation addition after stage 1 · Open items of the contacts and groups cut
+- [ ] 21.12. GRP-K3: header of groups/mod.rs contradicts itself · Text says "one provider carries all" next to "carries what it can", and "group never a member" next to "provided as a kind".
+- [ ] 21.12. GRP-K4: operator_unset_local deletes membership hard · ops_operator.rs:144 deletes the membership, which does not fit "leaving does not delete"; the intent must be clarified. (decision needed)
+- [ ] 21.12. GRP-K5: members who left stay visible forever, no way to remove them · Needs a clear answer before V1 (self-determination of data). (decision needed)
+- [ ] 21.12. Hierarchy mode per group · Each group chooses Single (flat, shown in its own tree), BottomUp (members count upward, rights flow down; Helfa) or TopDown (superiors are members of subordinates, rights flow up); v1
+- [ ] 21.12. Hierarchy shown and tested in both directions · Helfa builds bottom-up (local group as seed), clubs and companies top-down; both are shown and tested together
+- [ ] 21.12. Home-role attribute and right to release a claim · Attribute "home role" (0 or 1, movable, only the owner grants it) and the right "release a claim with a reason" (must-rule 5); security module; stage 3 draft
+- [ ] 21.12. Invitation links, QR codes, admission by vote or admin confirmation · parked as cards; base leaves room
+- [ ] 21.12. Invitation table and pending-request base · invitations personal to a person reference, expiry without background job, accept in one transaction
+- [ ] 21.12. Invitations view and dialog · Invitations view and dialog forms for member add and invitation send
+- [ ] 21.12. Invite by address · Invite by address stays unavailable because the people service is not reachable
+- [ ] 21.12. Invite greyed until capabilities list invitation keys · Invitation add stays greyed until fs-interfaces capabilities.txt lists the invitation keys
+- [ ] 21.12. Kanidm relations for groups: two relations, only "inherits from" mirrored (decision 59) · "Listed in" allows cycles and grants no rights; "inherits from" refuses cycles and is the only one mirrored to Kanidm; the mirror checks before writing and reads back; GR-0 checks whether the contract needs a third mode "without inheritance"; ID-0 checks whether Kanidm accepts a cycle at all.
+- [ ] 21.12. Landing and tag of group nesting after review · windows-targets line and docs step
+- [ ] 21.12. Last owner cannot leave or be demoted while an administrator exists · Rule plus mutant: the last owner may not leave or be demoted by remove_member or set_role when an administrator exists; the mutant at govern_state.rs:154 (changing the check from less-or-equal 1 to less than 1) must be caught; GR2c must finish items 1 to 4 first (commit 817e2e0)
+- [ ] 21.12. Legal form as its own kind, as an exchangeable part · Each legal form (association, company, foundation, sole trader) is a group with one exchangeable legal-form part; forms are descriptions loaded per country, not a module each; a change of form keeps the same group with a valid-from date, or points to a successor when a new legal person arises (decision needed)
+- [ ] 21.12. Legal form rules as data · The form carries rules as data, for example minimum members (German association: 7 to register, below 3 it loses legal capacity, to be checked in the law), required bodies and representation; a sole trader has none; the list of forms comes from ISO 20275 (ELF codes, GLEIF) for all countries; only a few forms get rules first
+- [ ] 21.12. Listed SOLL items for the groups release · components pin v0.2.2, the fs-types duplicate state, the Blinc mirror 205 commits behind upstream, and the organisation name are listed as SOLL items
+- [ ] 21.12. Look at crate strig for group access rules · Look once at the MIT-licensed crate strig for group relationship-based access; never as the door check
+- [ ] 21.12. Member add takes a proof for the person parameter · the person parameter declares a sees rule and the existence check goes; comes together with the socket proof change
+- [ ] 21.12. Member kind check for groups, orgs, locations and devices · until the actor kinds cut, such cards are proven as persons; member add must check can-be-member
+- [ ] 21.12. Members pane shows the owner as a raw identifier with "no owner reference" · the list column header reads "Person" for a group list, and the empty-state button shows the raw command id group-create
+- [ ] 21.12. Nesting review item GR-3a: document in nesting.rs and mod.rs the general rule (a cycle of arcs is allowed in the tree when the member graph has no cycle) and the conformity case for it; check the change from single to arc nesting through the approval route; document the maximum nesting depth; at release 0.6.0 (not 0.5.4) check the 0.5.3 provider, which fails
+- [ ] 21.12. openmls not confirmed in org code · a search in the org found no openmls; crate check goes into the vault cut
+- [ ] 21.12. Own declared right "comment" per kind · A right to read and a right to comment are different and each kind declares its own comment right; to be done after the groups rights declaration cut
+- [ ] 21.12. Pending conformance list for group tests · the skipped conformance rules are pinned as one named list with exact equality, and later packages only delete entries
+- [ ] 21.12. Raw ids in the group tabs and buttons · the tabs members, former and trash and the button group-create show raw ids
+- [ ] 21.12. Reference product for groups is not settled · The dossier names two big-vendor group products, but the existing pictures show identity-server and cloud-suite groups; the reference choice for groups is open. (decision needed)
+- [ ] 21.12. Regenerate generated files before next release · Regenerate the generated files (drift check clean) before the next groups release
+- [ ] 21.12. Remove the people flag and its checks from the group core · the port answers for itself after the reference change
+- [ ] 21.12. Right to name admins · Groups with an admin or sensitive role may admit members only through a separate right "name admins", first set by the identity-system admins
+- [ ] 21.12. Roles as nestable groups with prefix role_ · Roles are attached to people and groups, use the prefix role_ and may be nested like groups
+- [ ] 21.12. Roles legal representative and board member · Two roles in the group and the role book
+- [ ] 21.12. scaffold.toml missing on main; checklist line wrong; tag v0.0.2 sits on an older commit · open
+- [ ] 21.12. Split services dial the neighbour as the same OS user and carry full person rights · group reads every profile label and can probe any id; the split form must converge on the proof path
+- [ ] 21.12. Store the hierarchy edge and mirror it natively · An edge stores top, bottom and mode; inheriting edges are mirrored natively as Kanidm nested groups (not flattened); a cycle check runs before mirroring
+- [ ] 21.12. Supervised accounts can never own groups: constant missing · The group contract constant SupervisedCannotOwn (ADR 0095 point 14: supervised accounts never become owners) is missing from the group directory crate, while the documentation in consumed.rs claims it exists
+- [ ] 21.12. Support group per program with helpdesk model · Each program has its own support group; helpers are invited or stay in permanently; a person or a group can be invited into a conversation
+- [ ] 21.12. Switch contract fake to the nesting library · the contract design step K1, its own later step
+- [ ] 21.12. Temporary membership and single-person block · Membership can be limited in time (guest until a date); one person can be blocked despite a role
+- [ ] 21.12. Test against Kanidm before fixing the design · Test several parents and mixed directions near a cycle against Kanidm nested groups before the design is fixed
+- [ ] 21.12. userbot at scale (P7) · The second reading said no to section 5 and to the large userbot as basis for P7 (16 must-points); P7 stays blocked until M0 is settled (decision needed)
