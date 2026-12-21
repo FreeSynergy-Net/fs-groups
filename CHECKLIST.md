@@ -85,3 +85,10 @@ These are the open items for this repo, moved here from the central checklist on
 - [ ] 21.12. Temporary membership and single-person block · Membership can be limited in time (guest until a date); one person can be blocked despite a role
 - [ ] 21.12. Test against Kanidm before fixing the design · Test several parents and mixed directions near a cycle against Kanidm nested groups before the design is fixed
 - [ ] 21.12. userbot at scale (P7) · The second reading said no to section 5 and to the large userbot as basis for P7 (16 must-points); P7 stays blocked until M0 is settled (decision needed)
+- [ ] 21.12. Block by ID for non-members (M0) · Blocking a user by ID for non-members is not proven; research found no evidence; a check over the bot path with two test groups is only planned.
+- [ ] 21.12. Forms 0.7.0 pin on the groups program · The forms pin moved to v0.7.0 and the release pin was refreshed on a branch with CI green; not landed or tagged. (started)
+- [ ] 21.12. Full security review of nesting and invitation parts before the tag · One bundled review with tests run by the reviewer.
+- [ ] 21.12. Group v0.0.5 release run not confirmed · v0.0.5 was tagged with the forms 0.7.0 pin; the release run result is not recorded.
+- [ ] 21.12. Groups fill for the manager template, removing the kernel drafts · Tree fill for groups; remove the kernel group drafts; full security review.
+- [ ] 21.12. Groups invitation command name · The groups forms use group.member.invite but the module command is invitation.send.
+- [ ] 21.12. Groups step-3 tag · Membership.who as a person reference, member add with person parameter, role, kind and state choices; waits for the step-3 tag upstream; nesting and invitations wait for later tags.
