@@ -14,7 +14,7 @@ categories = ["Office", "ContactManagement"]
 starter_min = "0.8.0"
 "fs:link" = "*=linked,process"
 summary = { en = "Groups and their members", de = "Gruppen und ihre Mitglieder" }
-description = { en = "Keep groups and their members: list, show, add, change and delete.", de = "Gruppen und ihre Mitglieder führen: auflisten, ansehen, anlegen, ändern und löschen." }
+description = { en = "Keep groups and their members: groups on the left, the chosen group and its members on the right, with views for members, former members and the trash. You can add, change and delete groups and add members. Nested groups and invitations are shown as locked lines, \"not finished yet\".", de = "Führe Gruppen und ihre Mitglieder: links die Gruppen, rechts die gewählte Gruppe mit ihren Mitgliedern, dazu Ansichten für Mitglieder, frühere Mitglieder und den Papierkorb. Du kannst Gruppen anlegen, ändern und löschen und Mitglieder hinzufügen. Verschachtelte Gruppen und Einladungen erscheinen als gesperrte Zeilen mit „noch nicht fertig“." }
 
 [contract]
 version = "0.1"
