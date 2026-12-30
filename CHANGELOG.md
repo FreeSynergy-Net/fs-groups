@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### English
+- The program points at the RELEASED modules: group 0.4.1 (was 0.3.5; the catalog of the tag is the same: the 27 commands and the seven forms of 0.3.5 are in 0.4.1) and person 0.9.1 (was 0.5.0; the forms read the contract person 0.0.4 to 0.1.0, which 0.9.1 serves as 0.0.5). The CI callers and the release caller are pinned to the tool commit 69cdaed4 (the `[ci] release` of the manifest); the generated packaging files carry the new manifest hash. No form file changed. Written with AI help (Claude Sonnet 5.5).
+
 ## 0.0.7
 
 ### English

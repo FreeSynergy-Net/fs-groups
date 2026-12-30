@@ -22,19 +22,19 @@ id = "0x07aa7645a68de1fd"
 
 
 [ci]
-release = "d2a5b2da4ef1407f50a69c8b9d01cd9822c24640"
+release = "69cdaed43570219cc5568b658d736b3ccc0ce3e8"
 
-# Art 1: the module group owns Group and Membership. Floor 0.3.5 (member.add on the members page; invitations served since 0.3.x); 0.2.1 was reference names (Membership.who -> Person, member.add `person` a reference, role/state choices); fs-module-group v0.2.1 is tagged.
+# Art 1: the module group owns Group and Membership. Released 0.4.1 (its catalog is the same as the one of 0.3.5, read from the tags; floor was 0.3.5 (member.add on the members page; invitations served since 0.3.x); 0.2.1 was reference names (Membership.who -> Person, member.add `person` a reference, role/state choices); fs-module-group v0.2.1 is tagged.
 [[module]]
 name = "group"
 kind = "standard"
-version = "0.3.5"
+version = "0.4.1"
 
 # Art 1: the module person owns the person; a member is a reference to it, its name is asked of this module. group 0.2.1 requires >= 0.5.0 (commands.json at_least).
 [[module]]
 name = "person"
 kind = "standard"
-version = "0.5.0"
+version = "0.9.1"
 
 [[type]]
 name = "Group"
