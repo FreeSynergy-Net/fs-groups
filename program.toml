@@ -1,0 +1,25 @@
+format = "fsp/1"
+role = "program"
+
+# The program file of fs-groups (format fsp/1, read by fs-format-fsp `parse_program`): the program, the modules it needs and its frontend(s).
+# Hand-written; it is the one file the installed program is read from: no layout file, no generator, no code in this repository.
+# Module ranges follow the 0.x rule (no minor jump). The engine each frontend opens in is named in the header of the frontend file, not here.
+
+[program]
+name = "groups"
+version = "0.0.7"
+title = "groups-manager-title"
+icon = "system-users"
+
+[[module]]
+name = "group"
+requires = ">=0.4.1, <0.5.0"
+
+[[module]]
+name = "person"
+requires = ">=0.9.1, <0.10.0"
+
+[[frontend]]
+name = "groups-manager"
+description = "forms/groups.toml"
+start = true
