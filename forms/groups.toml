@@ -8,11 +8,9 @@
 # Reference names (group 0.2.1): Membership.who declares the target Person; `group.member.add` takes `person` as a reference (sets `who`); role and state are choices
 # with words from the module (nothing spelled here). The group `kind` stays free text in the module (open set), so it is no choice here.
 # Person: the column `who` of a membership is a REFERENCE; its name is asked of the module person (CUT-reference-names). Nothing of a person is kept here.
-schema = 4
-kind = "frontend"
-id = "groups-manager"
+format = "fsf/1"
+name = "groups-manager"
 extends = "net.freesynergy.Groups"
-exec = "fs-forms-run"
 title = "groups-manager-title"
 style = "default"
 
