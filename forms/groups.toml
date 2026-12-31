@@ -76,14 +76,6 @@ command = "group.create"
 key = "ctrl+n"
 
 [[menu.entries]]
-elem = "menu:group.child"
-kind = "command"
-source = 1
-command = "group.child.create"
-on = "selected"
-label = "groups-soon-child"
-
-[[menu.entries]]
 elem = "menu:group.update"
 kind = "command"
 source = 1
@@ -94,16 +86,14 @@ on = "selected"
 elem = "menu:group.nest"
 kind = "command"
 source = 1
-command = "group.parent.set"
+command = "nesting.request"
 on = "selected"
-label = "groups-soon-nest"
 
 [[menu.entries]]
 elem = "menu:group.find"
 kind = "command"
 source = 1
-command = "group.find"
-label = "groups-soon-find"
+command = "group.search"
 key = "ctrl+f"
 
 [[menu.entries]]
@@ -148,8 +138,9 @@ on = "selected"
 [[menu.entries]]
 elem = "menu:member.invite"
 kind = "command"
-source = 3
+source = 1
 command = "invitation.send"
+on = "selected"
 
 [[menu.entries]]
 elem = "menu:member.open"
@@ -536,42 +527,6 @@ elem = "message:groups-view-trash/en"
 key = "groups-view-trash"
 lang = "en"
 text = "Trash"
-
-[[message]]
-elem = "message:groups-soon-child/de"
-key = "groups-soon-child"
-lang = "de"
-text = "Neue Untergruppe"
-
-[[message]]
-elem = "message:groups-soon-child/en"
-key = "groups-soon-child"
-lang = "en"
-text = "New sub-group"
-
-[[message]]
-elem = "message:groups-soon-nest/de"
-key = "groups-soon-nest"
-lang = "de"
-text = "Unter Gruppe einhängen"
-
-[[message]]
-elem = "message:groups-soon-nest/en"
-key = "groups-soon-nest"
-lang = "en"
-text = "Move under a group"
-
-[[message]]
-elem = "message:groups-soon-find/de"
-key = "groups-soon-find"
-lang = "de"
-text = "Gruppen suchen"
-
-[[message]]
-elem = "message:groups-soon-find/en"
-key = "groups-soon-find"
-lang = "en"
-text = "Find groups"
 
 [[message]]
 elem = "message:groups-soon-person/de"
