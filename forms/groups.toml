@@ -59,6 +59,34 @@ contract = "group@>=0.1.1, <0.2.0"
 type = "Group"
 scope = "groups?trash=only"
 
+[[source]]
+elem = "source:6"
+n = 6
+contract = "group@>=0.1.1, <0.2.0"
+type = "EffectiveMember"
+scope = "effective?group={selected-list}"
+
+[[source]]
+elem = "source:7"
+n = 7
+contract = "group@>=0.1.1, <0.2.0"
+type = "Nesting"
+scope = "nestings?group={selected-list}&side=child"
+
+[[source]]
+elem = "source:8"
+n = 8
+contract = "group@>=0.1.1, <0.2.0"
+type = "NestingRequest"
+scope = "nesting-requests?group={selected-list}&direction=incoming"
+
+[[source]]
+elem = "source:9"
+n = 9
+contract = "group@>=0.1.1, <0.2.0"
+type = "Invitation"
+scope = "invitations?group={selected-list}"
+
 [[menu]]
 elem = "menu:program"
 kind = "standard-program"
@@ -175,6 +203,30 @@ kind = "view"
 label = "groups-view-trash"
 view = "trash"
 key = "alt+3"
+
+[[menu.entries]]
+elem = "menu:view.effective"
+kind = "view"
+label = "groups-view-effective"
+view = "effective"
+
+[[menu.entries]]
+elem = "menu:view.nestings"
+kind = "view"
+label = "groups-view-nestings"
+view = "nestings"
+
+[[menu.entries]]
+elem = "menu:view.requests"
+kind = "view"
+label = "groups-view-requests"
+view = "requests"
+
+[[menu.entries]]
+elem = "menu:view.invitations"
+kind = "view"
+label = "groups-view-invitations"
+view = "invitations"
 
 [[menu]]
 elem = "menu:help"
@@ -323,6 +375,242 @@ elem = "block:trash/partial"
 at = "partial"
 block = "partial-notice"
 
+[[page]]
+elem = "page:effective"
+page = "effective"
+frame = "workbench"
+navigation = "list-detail"
+
+[[page.place]]
+elem = "block:effective/toolbar"
+at = "toolbar"
+block = "toolbar"
+source = 1
+
+[[page.place]]
+elem = "frame:effective/split"
+at = "main"
+frame = "split"
+set = { axis = "row", sizes = "35 65" }
+
+[[page.place.place]]
+elem = "block:effective/list"
+at = "pane"
+block = "grid"
+source = 1
+set = { columns = "kind members" }
+
+[[page.place.place]]
+elem = "frame:effective/right"
+at = "pane"
+frame = "split"
+set = { axis = "column", sizes = "35 65" }
+
+[[page.place.place.place]]
+elem = "block:effective/detail"
+at = "pane"
+block = "detail-page"
+source = 2
+title = "groups-detail-title"
+text = "groups-detail-text"
+
+[[page.place.place.place]]
+elem = "block:effective/rows"
+at = "pane"
+block = "grid"
+source = 6
+title = "groups-view-effective"
+set = { columns = "who origin direct" }
+
+[[page.place]]
+elem = "block:effective/empty"
+at = "empty"
+block = "empty-state"
+title = "groups-effective-empty-title"
+text = "groups-effective-empty-text"
+
+[[page.place]]
+elem = "block:effective/partial"
+at = "partial"
+block = "partial-notice"
+
+[[page]]
+elem = "page:nestings"
+page = "nestings"
+frame = "workbench"
+navigation = "list-detail"
+
+[[page.place]]
+elem = "block:nestings/toolbar"
+at = "toolbar"
+block = "toolbar"
+source = 1
+
+[[page.place]]
+elem = "frame:nestings/split"
+at = "main"
+frame = "split"
+set = { axis = "row", sizes = "35 65" }
+
+[[page.place.place]]
+elem = "block:nestings/list"
+at = "pane"
+block = "grid"
+source = 1
+set = { columns = "kind members" }
+
+[[page.place.place]]
+elem = "frame:nestings/right"
+at = "pane"
+frame = "split"
+set = { axis = "column", sizes = "35 65" }
+
+[[page.place.place.place]]
+elem = "block:nestings/detail"
+at = "pane"
+block = "detail-page"
+source = 2
+title = "groups-detail-title"
+text = "groups-detail-text"
+
+[[page.place.place.place]]
+elem = "block:nestings/rows"
+at = "pane"
+block = "grid"
+source = 7
+title = "groups-view-nestings"
+set = { columns = "parent mode" }
+
+[[page.place]]
+elem = "block:nestings/empty"
+at = "empty"
+block = "empty-state"
+title = "groups-nestings-empty-title"
+text = "groups-nestings-empty-text"
+
+[[page.place]]
+elem = "block:nestings/partial"
+at = "partial"
+block = "partial-notice"
+
+[[page]]
+elem = "page:requests"
+page = "requests"
+frame = "workbench"
+navigation = "list-detail"
+
+[[page.place]]
+elem = "block:requests/toolbar"
+at = "toolbar"
+block = "toolbar"
+source = 1
+
+[[page.place]]
+elem = "frame:requests/split"
+at = "main"
+frame = "split"
+set = { axis = "row", sizes = "35 65" }
+
+[[page.place.place]]
+elem = "block:requests/list"
+at = "pane"
+block = "grid"
+source = 1
+set = { columns = "kind members" }
+
+[[page.place.place]]
+elem = "frame:requests/right"
+at = "pane"
+frame = "split"
+set = { axis = "column", sizes = "35 65" }
+
+[[page.place.place.place]]
+elem = "block:requests/detail"
+at = "pane"
+block = "detail-page"
+source = 2
+title = "groups-detail-title"
+text = "groups-detail-text"
+
+[[page.place.place.place]]
+elem = "block:requests/rows"
+at = "pane"
+block = "grid"
+source = 8
+title = "groups-view-requests"
+set = { columns = "child kind mode asked state" }
+
+[[page.place]]
+elem = "block:requests/empty"
+at = "empty"
+block = "empty-state"
+title = "groups-requests-empty-title"
+text = "groups-requests-empty-text"
+
+[[page.place]]
+elem = "block:requests/partial"
+at = "partial"
+block = "partial-notice"
+
+[[page]]
+elem = "page:invitations"
+page = "invitations"
+frame = "workbench"
+navigation = "list-detail"
+
+[[page.place]]
+elem = "block:invitations/toolbar"
+at = "toolbar"
+block = "toolbar"
+source = 1
+
+[[page.place]]
+elem = "frame:invitations/split"
+at = "main"
+frame = "split"
+set = { axis = "row", sizes = "35 65" }
+
+[[page.place.place]]
+elem = "block:invitations/list"
+at = "pane"
+block = "grid"
+source = 1
+set = { columns = "kind members" }
+
+[[page.place.place]]
+elem = "frame:invitations/right"
+at = "pane"
+frame = "split"
+set = { axis = "column", sizes = "35 65" }
+
+[[page.place.place.place]]
+elem = "block:invitations/detail"
+at = "pane"
+block = "detail-page"
+source = 2
+title = "groups-detail-title"
+text = "groups-detail-text"
+
+[[page.place.place.place]]
+elem = "block:invitations/rows"
+at = "pane"
+block = "grid"
+source = 9
+title = "groups-view-invitations"
+set = { columns = "who role state expires" }
+
+[[page.place]]
+elem = "block:invitations/empty"
+at = "empty"
+block = "empty-state"
+title = "groups-invitations-empty-title"
+text = "groups-invitations-empty-text"
+
+[[page.place]]
+elem = "block:invitations/partial"
+at = "partial"
+block = "partial-notice"
+
 [[action]]
 elem = "action:create-first"
 at = "block:members/empty"
@@ -407,6 +695,22 @@ view = "former"
 [[view]]
 elem = "view:trash"
 view = "trash"
+
+[[view]]
+elem = "view:effective"
+view = "effective"
+
+[[view]]
+elem = "view:nestings"
+view = "nestings"
+
+[[view]]
+elem = "view:requests"
+view = "requests"
+
+[[view]]
+elem = "view:invitations"
+view = "invitations"
 
 # Sample data (--sample-data): generated, never real people, the same on every run. No fixed sample of groups exists yet (card).
 [sample]
@@ -683,3 +987,147 @@ elem = "message:group-restore/en"
 key = "group-restore"
 lang = "en"
 text = "Restore group"
+
+[[message]]
+elem = "message:groups-view-effective/de"
+key = "groups-view-effective"
+lang = "de"
+text = "Wirksame Mitglieder"
+
+[[message]]
+elem = "message:groups-view-effective/en"
+key = "groups-view-effective"
+lang = "en"
+text = "Effective members"
+
+[[message]]
+elem = "message:groups-effective-empty-title/de"
+key = "groups-effective-empty-title"
+lang = "de"
+text = "Keine wirksamen Mitglieder"
+
+[[message]]
+elem = "message:groups-effective-empty-title/en"
+key = "groups-effective-empty-title"
+lang = "en"
+text = "No effective members"
+
+[[message]]
+elem = "message:groups-effective-empty-text/de"
+key = "groups-effective-empty-text"
+lang = "de"
+text = "Hier erscheinen die direkten Mitglieder und die der verschachtelten Gruppen, jede Person einmal."
+
+[[message]]
+elem = "message:groups-effective-empty-text/en"
+key = "groups-effective-empty-text"
+lang = "en"
+text = "The direct members and those of the groups nested in this group appear here, each person once."
+
+[[message]]
+elem = "message:groups-view-nestings/de"
+key = "groups-view-nestings"
+lang = "de"
+text = "Verschachtelt in"
+
+[[message]]
+elem = "message:groups-view-nestings/en"
+key = "groups-view-nestings"
+lang = "en"
+text = "Nested in"
+
+[[message]]
+elem = "message:groups-nestings-empty-title/de"
+key = "groups-nestings-empty-title"
+lang = "de"
+text = "In keiner Gruppe verschachtelt"
+
+[[message]]
+elem = "message:groups-nestings-empty-title/en"
+key = "groups-nestings-empty-title"
+lang = "en"
+text = "Not nested anywhere"
+
+[[message]]
+elem = "message:groups-nestings-empty-text/de"
+key = "groups-nestings-empty-text"
+lang = "de"
+text = "Hier erscheinen die Gruppen, in denen diese Gruppe verschachtelt ist, jeweils mit ihrem Modus."
+
+[[message]]
+elem = "message:groups-nestings-empty-text/en"
+key = "groups-nestings-empty-text"
+lang = "en"
+text = "The groups this group is nested in appear here, each with its mode."
+
+[[message]]
+elem = "message:groups-view-requests/de"
+key = "groups-view-requests"
+lang = "de"
+text = "Verschachtelungsanfragen"
+
+[[message]]
+elem = "message:groups-view-requests/en"
+key = "groups-view-requests"
+lang = "en"
+text = "Nesting requests"
+
+[[message]]
+elem = "message:groups-requests-empty-title/de"
+key = "groups-requests-empty-title"
+lang = "de"
+text = "Keine Anfragen"
+
+[[message]]
+elem = "message:groups-requests-empty-title/en"
+key = "groups-requests-empty-title"
+lang = "en"
+text = "No requests"
+
+[[message]]
+elem = "message:groups-requests-empty-text/de"
+key = "groups-requests-empty-text"
+lang = "de"
+text = "Hier erscheinen die Anfragen, die diese Gruppe beantworten muss."
+
+[[message]]
+elem = "message:groups-requests-empty-text/en"
+key = "groups-requests-empty-text"
+lang = "en"
+text = "The requests this group has to answer appear here."
+
+[[message]]
+elem = "message:groups-view-invitations/de"
+key = "groups-view-invitations"
+lang = "de"
+text = "Einladungen"
+
+[[message]]
+elem = "message:groups-view-invitations/en"
+key = "groups-view-invitations"
+lang = "en"
+text = "Invitations"
+
+[[message]]
+elem = "message:groups-invitations-empty-title/de"
+key = "groups-invitations-empty-title"
+lang = "de"
+text = "Keine Einladungen"
+
+[[message]]
+elem = "message:groups-invitations-empty-title/en"
+key = "groups-invitations-empty-title"
+lang = "en"
+text = "No invitations"
+
+[[message]]
+elem = "message:groups-invitations-empty-text/de"
+key = "groups-invitations-empty-text"
+lang = "de"
+text = "Hier erscheinen die Einladungen dieser Gruppe mit ihren Zuständen."
+
+[[message]]
+elem = "message:groups-invitations-empty-text/en"
+key = "groups-invitations-empty-text"
+lang = "en"
+text = "The invitations of this group appear here, with their states."
